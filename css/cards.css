@@ -456,7 +456,7 @@
 
 .build-head{margin:0 0 10px}
 .build-kicker{font-family:var(--pixel);font-size:6px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:4px}
-.build-core{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:4px 0 9px}
+.build-core{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-width:320px;margin:4px auto 9px}
 .build-plate{
   display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;
   padding:3px;border:2px solid #000;background:#0b0e14;box-shadow:3px 3px 0 #000;color:var(--bone);
@@ -504,7 +504,7 @@
   .filter-count{display:none}
   .build-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-block:0}
   .bt-fan img{width:30px}
-  .build-core{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .build-core{grid-template-columns:repeat(2,minmax(0,1fr));max-width:300px}
   .build-side{overflow:visible}
 }
 @media (prefers-reduced-motion: reduce){
