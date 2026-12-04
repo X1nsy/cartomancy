@@ -829,3 +829,24 @@ body.is-theater .book-wrap{width:100%;max-width:none;margin:0}
 .gloss-grid{align-items:flex-start}
 .gloss-term{font-size:10px;line-height:1.25;padding:3px 0}
 .gloss-letter{font-size:10.5px;margin:5px 0 0}
+
+/* fullscreen lives in the screen corner, not the page rail */
+.book-status .turn.icon-btn{
+  position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;
+  width:42px;height:42px;border:3px solid #000;
+  background:repeating-linear-gradient(0deg,#1b2018 0 3px,#141811 3px 6px);
+  box-shadow:4px 4px 0 #000,inset 0 0 0 2px rgba(217,180,90,.35);
+  color:var(--gold);
+}
+.book-status .turn.icon-btn svg{width:18px;height:18px}
+.book-status .turn.icon-btn:hover,
+.book-status .turn.icon-btn:focus-visible{
+  background:repeating-linear-gradient(0deg,#2c321f 0 3px,#1d2317 3px 6px);
+  color:#ffe39a;box-shadow:5px 5px 0 #000,inset 0 0 0 2px rgba(217,180,90,.55);
+  transform:translate(-1px,-1px);
+}
+.book-status .turn.icon-btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+@media (max-width:760px){
+  .book-status .turn.icon-btn{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:44px;height:44px}
+  .book-status .turn.icon-btn svg{width:19px;height:19px}
+}
