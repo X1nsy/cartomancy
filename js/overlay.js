@@ -12,8 +12,10 @@
   var hideTimer = 0;
   var suppressHover = false;
   var mouseX = 0, mouseY = 0, suppressX = 0, suppressY = 0;
+  var HOVER_SEL = ".wall-card[data-entry],.bt-mini[data-entry],.build-plate[data-entry],.build-chip[data-entry],.boss-chip[data-entry]";
 
   function keyOf(el) { return el ? el.getAttribute("data-part") + "/" + el.getAttribute("data-entry") : null; }
+  function hoverFor(node) { return node && node.closest ? node.closest(HOVER_SEL) : null; }
   function cardFor(partId, id) {
     var sel = '.wall-card[data-part="' + partId + '"][data-entry="' + id + '"]';
     return document.querySelector("#leftPage " + sel) || document.querySelector("#rightPage " + sel);
@@ -81,9 +83,9 @@
     if (!hoverKey) { tipFor(parts[0], parts[1]); place(el); }
   }
 
-  function openModal(partId, id) {
+  function openModal(partId, id, origin) {
     if (!R || !R.detail) return;
-    lastFocus = document.activeElement;
+    lastFocus = origin || document.activeElement;
     entryBody.innerHTML = R.detail(partId, id);
     modal.hidden = false;
     modalKey = partId + "/" + id;
@@ -93,11 +95,17 @@
   }
   function closeModal() {
     if (!modal || modal.hidden) return;
+    var restore = lastFocus;
     modal.hidden = true;
     modalKey = null;
     document.body.style.overflow = "";
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
     lastFocus = null;
+    if (restore && restore.focus && restore.isConnected) {
+      restore.focus();
+      setTimeout(function () {
+        if (document.activeElement === document.body && restore.isConnected) restore.focus();
+      }, 0);
+    }
     if (pinnedKey) { showPinned(); }
   }
   function isOpen() { return modal && !modal.hidden; }
@@ -136,16 +144,16 @@
       if (Math.abs(mouseX - suppressX) < 6 && Math.abs(mouseY - suppressY) < 6) return;
       suppressHover = false;
       if (isOpen()) return;
-      var card = e.target.closest ? e.target.closest(".wall-card") : null;
+      var card = hoverFor(e.target);
       if (card) { clearTimeout(hideTimer); showFor(card); }
     }, true);
     document.addEventListener("mouseover", function (e) {
       if (isOpen() || suppressHover) return;
-      var card = e.target.closest ? e.target.closest(".wall-card") : null;
+      var card = hoverFor(e.target);
       if (card) { clearTimeout(hideTimer); showFor(card); }
     });
     document.addEventListener("mouseout", function (e) {
-      var card = e.target.closest ? e.target.closest(".wall-card") : null;
+      var card = hoverFor(e.target);
       if (!card) return;
       if (card.contains(e.relatedTarget)) return;
       hideTimer = setTimeout(function () {
@@ -155,11 +163,11 @@
     document.addEventListener("focusin", function (e) {
       suppressHover = false;
       if (isOpen()) return;
-      var card = e.target.closest ? e.target.closest(".wall-card") : null;
+      var card = hoverFor(e.target);
       if (card) showFor(card);
     });
     document.addEventListener("focusout", function (e) {
-      var card = e.target.closest ? e.target.closest(".wall-card") : null;
+      var card = hoverFor(e.target);
       if (card && pinnedKey) showPinned(); else if (card) hideTip();
     });
 
@@ -173,6 +181,13 @@
         e.preventDefault();
         var target = modalKey || pinnedKey || hoverKey;
         if (target) openModal.apply(null, target.split("/"));
+        return;
+      }
+
+      var buildCard = e.target.closest ? e.target.closest(".bt-mini[data-entry],.build-plate[data-entry],.build-chip[data-entry],.boss-chip[data-entry]") : null;
+      if (buildCard) {
+        e.preventDefault();
+        openModal(buildCard.getAttribute("data-part"), buildCard.getAttribute("data-entry"), buildCard);
         return;
       }
 
@@ -193,17 +208,10 @@
         return;
       }
 
-      var plate = e.target.closest ? e.target.closest(".build-plate[data-entry]") : null;
-      if (plate) {
-        e.preventDefault();
-        if (Codex.Router) Codex.Router.go({ view: "entry", partId: plate.getAttribute("data-part"), id: plate.getAttribute("data-entry") });
-        return;
-      }
-
       var ref = e.target.closest ? e.target.closest(".ref-row[data-entry]") : null;
       if (ref) {
         e.preventDefault();
-        openModal(ref.getAttribute("data-part"), ref.getAttribute("data-entry"));
+        openModal(ref.getAttribute("data-part"), ref.getAttribute("data-entry"), ref);
         return;
       }
 
@@ -220,7 +228,7 @@
 
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
-        if (isOpen()) { e.preventDefault(); closeModal(); }
+        if (isOpen()) { e.preventDefault(); e.stopImmediatePropagation(); closeModal(); }
         else if (pinnedKey) {
           var partId = pinnedKey.split("/")[0];
           var cur = Codex.Book && Codex.Book.current ? Codex.Book.current() : null;

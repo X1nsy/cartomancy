@@ -294,22 +294,32 @@
     return Math.max(1, Math.ceil(n / 12));
   }
 
+  function buildSignature(b) {
+    var seen = {};
+    return (b.core || []).concat(b.enablers || []).filter(function (key) {
+      if (!key || seen[key]) return false;
+      seen[key] = 1;
+      return true;
+    }).slice(0, 3);
+  }
+
   function buildTile(b) {
-    var keys = (b.core || []).concat(b.enablers || []).filter(function (v, i, a) { return a.indexOf(v) === i; }).slice(0, 3);
-    var fan = keys.map(function (key) {
+    var fan = buildSignature(b).map(function (key) {
       var it = Syn.entry(key);
       if (!it) return "";
       var src = it.entry.file ? art(it.entry) : Codex.sigil(it.entry.name);
-      return '<img src="' + esc(src) + '" alt="" onerror="Codex.sigilSwap(this)">';
+      return '<button class="bt-mini" type="button" data-part="' + it.part.id + '" data-entry="' + esc(it.entry.id) + '" aria-label="' + esc("Open " + it.entry.name) + '">'
+        + '<img src="' + esc(src) + '" alt="" onerror="Codex.sigilSwap(this)"></button>';
     }).join("");
     var tags = (b.tags || []).slice(0, 2).map(function (t) { return '<span class="bt-tag">' + esc(t) + "</span>"; }).join("");
-    return '<button class="build-tile" type="button" data-build="' + esc(b.id) + '" aria-label="' + esc(b.name + ". " + b.tagline) + '">'
+    return '<div class="build-tile">'
+      + '<button class="bt-hit" type="button" data-build="' + esc(b.id) + '" aria-label="' + esc(b.name + ". " + b.tagline) + '"></button>'
       + '<span class="bt-kicker">' + esc(b.difficulty) + " · " + esc(b.consistency) + "</span>"
       + '<span class="bt-name">' + esc(b.name) + "</span>"
       + '<span class="bt-tagline">' + esc(b.tagline) + "</span>"
       + '<span class="bt-fan">' + fan + "</span>"
       + '<span class="bt-foot">' + (b.core || []).length + " core · " + (b.enablers || []).length + " enablers</span>"
-      + '<span class="bt-tags">' + tags + "</span></button>";
+      + '<span class="bt-tags">' + tags + "</span></div>";
   }
 
   function buildIndex(index) {
@@ -340,7 +350,7 @@
     var img = e.file
       ? '<img src="' + esc(art(e)) + '" alt="" onerror="Codex.sigilSwap(this)">'
       : '<span class="wc-tile"><img class="wc-ico" src="' + Codex.sigil(e.name) + '" alt=""></span>';
-    return '<button class="build-plate" type="button" data-part="' + it.part.id + '" data-entry="' + esc(e.id) + '">'
+    return '<button class="build-plate" type="button" data-part="' + it.part.id + '" data-entry="' + esc(e.id) + '" aria-label="' + esc("Open " + e.name) + '">'
       + img + '<span>' + esc(e.name) + "</span></button>";
   }
 
@@ -370,11 +380,12 @@
     var b = Syn.archetype(id);
     if (!b) return buildIndex(0);
     var bossNotes = b.bossNotes || [];
+    var opening = buildSignature(b);
     var left = '<div class="build-head">'
       + '<div class="build-kicker">' + esc(b.difficulty) + " difficulty · " + esc(b.consistency) + " consistency</div>"
       + '<h2 class="wall-title">' + esc(b.name) + "</h2>"
       + '<p class="wall-short">' + esc(b.tagline) + "</p></div>"
-      + '<div class="entry-section"><h3 class="entry-label">The core</h3><div class="build-core">' + (b.core || []).map(buildPlate).join("") + "</div></div>"
+      + '<div class="entry-section"><h3 class="entry-label">The opening three</h3><div class="build-core">' + opening.map(buildPlate).join("") + "</div></div>"
       + '<div class="entry-section"><h3 class="entry-label">The engine</h3><p class="build-copy">' + esc(b.engine) + "</p></div>"
       + '<div class="build-tagrow">' + (b.tags || []).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>";
     var right = '<div class="wall-head slim"><span class="eyebrow">Build · ' + esc(b.name) + '</span><span class="wall-range">' + bossNotes.length + (bossNotes.length === 1 ? " counter" : " counters") + "</span></div>"
