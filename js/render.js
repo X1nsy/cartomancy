@@ -147,8 +147,8 @@
       + "</div>";
   }
 
-  function page(inner, folio) {
-    return '<div class="pg-inner">' + inner + '<span class="folio">' + folio + "</span></div>";
+  function page(inner, folio, cls) {
+    return '<div class="pg-inner' + (cls ? " " + cls : "") + '">' + inner + '<span class="folio">' + folio + "</span></div>";
   }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
 
@@ -400,7 +400,7 @@
       + '<button class="back-link" type="button" data-builds>← All builds</button>'
       + "</div>";
     return {
-      left: page(left, "B" + pad(1)), right: page(right, "B" + pad(2)),
+      left: page(left, "B" + pad(1), "build-page"), right: page(right, "B" + pad(2)),
       tint: "145,96,55", label: "Build · " + b.name
     };
   }

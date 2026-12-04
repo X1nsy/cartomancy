@@ -730,3 +730,11 @@
   .bt-mini{width:28px}
   .build-core{max-width:100%;gap:5px}
 }
+
+/* build spread: let the opening three use the full page width */
+.build-core{max-width:none;gap:8px;margin:4px 0 10px}
+.build-core .build-plate span{font-size:8px}
+
+/* build pages use the page gutters for larger plates */
+.pg-inner.build-page{padding-left:20px;padding-right:20px}
+@media (max-width:760px){.pg-inner.build-page{padding:24px 20px 28px}}
