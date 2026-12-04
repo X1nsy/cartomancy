@@ -33,6 +33,8 @@ The big sets use the **spread wall**: five columns by four rows on each page, tw
 
 Every plate opens a tooltip with its name, rarity, cost, effect, tags, and synergy links. Click to pin it; click again, or press **Open the full page**, for the full entry: synergy groups, the builds it belongs to, and boss counter sheets. The wall can be filtered from the toolbar above the book by rarity, tag, and whether a card appears in the synergy graph; filters live in the URL.
 
+Inside Builds, the three cards on each index tile and every core plate, enabler chip, and boss chip carry the same hover/focus tooltip. Clicking one opens its entry in place, so you can inspect a card without leaving the build.
+
 ## Controls
 
 - **Hover or focus** a plate for its tooltip.
@@ -40,7 +42,7 @@ Every plate opens a tooltip with its name, rarity, cost, effect, tags, and syner
 - **Esc** unpins, closes an entry, or returns a build to the build index.
 - **Binder tabs** across the top of the book jump between Jokers, Builds, Tarots, Planets, Spectrals, Reference, and the Glossary. Each chapter has its own colour; the active tab lifts above the binding.
 - **Back / Next** buttons flank the book; **ArrowLeft / ArrowRight** do the same, and a folded corner at either bottom corner also turns. Page keys are ignored while typing in search or choosing a filter.
-- **Fullscreen** (the icon beside the page label) expands the book to the browser viewport; Esc or the same button returns. Tooltips, entries, and search still work while fullscreen.
+- **Fullscreen** (the icon in the screen's bottom-right corner) expands the book to the browser viewport; Esc or the same button returns. Tooltips, entries, and search still work while fullscreen.
 - **`/`** opens search; **Enter** opens the first result; **Esc** closes. Search covers plates, terms, and builds.
 - Every view has a hash URL: `#/jokers/baron`, `#/jokers/p3`, `#/builds`, `#/builds/baron-mime`, `#/reference`, `#/glossary/ante`, and filtered walls like `#/jokers?rarity=rare&synergy=1`. Refresh and back/forward work like turning back.
 
