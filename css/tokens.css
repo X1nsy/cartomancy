@@ -25,6 +25,14 @@
   --pixel-body:'Pixelify Sans', 'Silkscreen', ui-monospace, monospace;
   --body:'Pixelify Sans', 'Silkscreen', ui-monospace, monospace;
   --serif:'Spectral', Georgia, serif;
+  --mono:ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --tab-jokers:#FE5F55;
+  --tab-builds:#F5A623;
+  --tab-tarots:#9B59B6;
+  --tab-planets:#38BDF8;
+  --tab-spectrals:#4F46E5;
+  --tab-reference:#10B981;
+  --tab-glossary:#B45309;
   --edge:#000;
   --hard:4px 4px 0 #000;
   --hard-sm:2px 2px 0 #000;

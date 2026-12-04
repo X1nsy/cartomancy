@@ -56,7 +56,7 @@
     var item = null;
     for (var i = 0; i < entries.length; i++) if (entries[i].id === seg[1]) { item = entries[i]; break; }
     if (!item) return withFilters({ view: "part", partId: p.id, page: 0 });
-    var per = R.perSpread(p);
+    var per = R.perSpread(p, entries.length);
     return withFilters({ view: "entry", partId: p.id, id: item.id, page: Math.floor(i / per) });
   }
 
@@ -85,7 +85,7 @@
   function go(state) {
     var h = routeFor(state);
     if (window.location.hash === h) {
-      if (Codex.Book) Codex.Book.flipTo(state);
+      if (Codex.Book) Codex.Book.flipTo(parse(h));
     } else {
       window.location.hash = h;
     }

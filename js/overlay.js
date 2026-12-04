@@ -10,10 +10,13 @@
   var modalKey = null;
   var lastFocus = null;
   var hideTimer = 0;
+  var suppressHover = false;
+  var mouseX = 0, mouseY = 0, suppressX = 0, suppressY = 0;
 
   function keyOf(el) { return el ? el.getAttribute("data-part") + "/" + el.getAttribute("data-entry") : null; }
   function cardFor(partId, id) {
-    return document.querySelector('.wall-card[data-part="' + partId + '"][data-entry="' + id + '"]');
+    var sel = '.wall-card[data-part="' + partId + '"][data-entry="' + id + '"]';
+    return document.querySelector("#leftPage " + sel) || document.querySelector("#rightPage " + sel);
   }
   function tipFor(partId, id) {
     if (!R || !R.tip) return;
@@ -105,6 +108,9 @@
     if (state.view === "entry") {
       pinnedKey = state.partId + "/" + state.id;
       hoverKey = null;
+      suppressHover = true;
+      suppressX = mouseX;
+      suppressY = mouseY;
       showPinned();
       var el = cardFor(state.partId, state.id);
       if (el && el.scrollIntoView) {
@@ -123,8 +129,18 @@
     entryBody = document.getElementById("entryBody");
     closeBtn = document.getElementById("entryClose");
 
-    document.addEventListener("mouseover", function (e) {
+    document.addEventListener("mousemove", function (e) {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      if (!suppressHover) return;
+      if (Math.abs(mouseX - suppressX) < 6 && Math.abs(mouseY - suppressY) < 6) return;
+      suppressHover = false;
       if (isOpen()) return;
+      var card = e.target.closest ? e.target.closest(".wall-card") : null;
+      if (card) { clearTimeout(hideTimer); showFor(card); }
+    }, true);
+    document.addEventListener("mouseover", function (e) {
+      if (isOpen() || suppressHover) return;
       var card = e.target.closest ? e.target.closest(".wall-card") : null;
       if (card) { clearTimeout(hideTimer); showFor(card); }
     });
@@ -137,6 +153,7 @@
       }, 80);
     });
     document.addEventListener("focusin", function (e) {
+      suppressHover = false;
       if (isOpen()) return;
       var card = e.target.closest ? e.target.closest(".wall-card") : null;
       if (card) showFor(card);

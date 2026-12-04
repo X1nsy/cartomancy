@@ -5,8 +5,10 @@
   var B = {};
 
   var current = { view: "cover" };
+  var target = null;
+  var pending = null;
   var busy = false;
-  var leftPage, rightPage, leaf, leafFront, leafBack, pageLabel, prevBtn;
+  var leftPage, rightPage, leaf, leafFront, leafBack, pageLabel, prevBtn, filterDock;
 
   var MAIN = ["jokers", "tarots", "planets", "spectrals"];
   var REF = (window.CODEX && window.CODEX.reference) || [];
@@ -19,6 +21,35 @@
     var p = partOf(s);
     return p ? R.pages(p, s.filters) : 1;
   }
+
+  function orderOf(s) {
+    if (!s || s.view === "cover") return [0, 0];
+    if (s.view === "part" || s.view === "entry") {
+      var p = partOf(s);
+      var group = MAIN.indexOf(p ? p.id : "jokers");
+      return [10 + Math.max(0, group) * 10, s.page || 0];
+    }
+    if (s.view === "builds") return [20, s.page || 0];
+    if (s.view === "build") {
+      var bi = Codex.Synergy ? Codex.Synergy.archetypes.findIndex(function (b) { return b.id === s.id; }) : 0;
+      return [20, bi];
+    }
+    if (s.view === "reference") return [60, 0];
+    if (s.view === "glossary") return [70, 0];
+    if (s.view === "term") return [70, 1];
+    return [99, 0];
+  }
+  function direction(a, b) {
+    var x = orderOf(a), y = orderOf(b);
+    if (y[0] !== x[0]) return y[0] > x[0] ? 1 : -1;
+    return y[1] >= x[1] ? 1 : -1;
+  }
+  function isEditable(el) {
+    if (!el) return false;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return true;
+    return !!(el.isContentEditable || (el.closest && el.closest("[contenteditable='true'],[contenteditable='']")));
+  }
+
 
   function nextState(s) {
     if (!s || s.view === "cover") return { view: "part", partId: "jokers", page: 0 };
@@ -88,6 +119,10 @@
     document.documentElement.style.setProperty("--tint", s.tint || "58,120,92");
     if (pageLabel) pageLabel.textContent = s.label || "";
     if (prevBtn) prevBtn.disabled = !state || state.view === "cover";
+    if (filterDock) {
+      filterDock.innerHTML = s.toolbar || "";
+      filterDock.hidden = !s.toolbar;
+    }
     if (Codex.Tabs) Codex.Tabs.set(state);
   }
 
@@ -96,8 +131,13 @@
     leftPage.innerHTML = s.left;
     rightPage.innerHTML = s.right;
     leaf.style.display = "none";
-    leaf.classList.remove("turning");
+    leaf.className = "leaf";
+    leafFront.innerHTML = "";
+    leafBack.innerHTML = "";
     current = state;
+    target = state;
+    pending = null;
+    busy = false;
     apply(state, s);
     if (Codex.Overlay) Codex.Overlay.sync(state);
   }
@@ -105,44 +145,69 @@
   function finishFlip(state, s) {
     leftPage.innerHTML = s.left;
     rightPage.innerHTML = s.right;
-    leaf.classList.remove("turning");
+    leaf.className = "leaf";
     leaf.style.display = "none";
+    leafFront.innerHTML = "";
+    leafBack.innerHTML = "";
     current = state;
+    target = state;
     apply(state, s);
     if (Codex.Overlay) Codex.Overlay.sync(state);
     busy = false;
+    if (pending) {
+      var next = pending;
+      pending = null;
+      window.setTimeout(function () { flipTo(next); }, 0);
+    }
   }
 
   function flipTo(state) {
     if (!state) return;
-    if (busy) return;
-    if (samePage(current, state) || isMobile() || reduced() || current.view === state.view && state.view === "cover") {
+    if (busy) { pending = state; target = state; return; }
+    if (samePage(current, state) || JSON.stringify(current) === JSON.stringify(state) || isMobile() || reduced() || current.view === state.view && state.view === "cover") {
       paint(state);
       return;
     }
     var s = R.spread(state), cur = R.spread(current);
+    var forward = direction(current, state) >= 0;
     busy = true;
-    leafFront.innerHTML = cur.right;
-    leafBack.innerHTML = s.left;
-    rightPage.innerHTML = s.right;
+    target = state;
+    leaf.className = "leaf" + (forward ? "" : " left");
+    if (forward) {
+      leafFront.innerHTML = cur.right;
+      leafBack.innerHTML = s.left;
+      rightPage.innerHTML = s.right;
+    } else {
+      leafFront.innerHTML = cur.left;
+      leafBack.innerHTML = s.right;
+      leftPage.innerHTML = s.left;
+    }
     leaf.style.transition = "none";
     leaf.style.display = "block";
-    leaf.classList.remove("turning");
     void leaf.offsetWidth;
     leaf.style.transition = "";
     requestAnimationFrame(function () { leaf.classList.add("turning"); });
 
+    var settled = false;
     var done = function (e) {
+      if (settled) return;
       if (e && e.propertyName && e.propertyName !== "transform") return;
+      settled = true;
       leaf.removeEventListener("transitionend", done);
       finishFlip(state, s);
     };
     leaf.addEventListener("transitionend", done);
-    setTimeout(function () { if (busy) done(); }, 1150);
+    setTimeout(done, 950);
   }
 
-  function goNext() { if (Codex.Router) Codex.Router.go(nextState(current)); }
-  function goPrev() { if (Codex.Router) Codex.Router.go(prevState(current)); }
+  function goNext() {
+    var base = busy && target ? target : current;
+    if (Codex.Router) Codex.Router.go(nextState(base));
+  }
+  function goPrev() {
+    var base = busy && target ? target : current;
+    if (Codex.Router) Codex.Router.go(prevState(base));
+  }
 
   function init() {
     leftPage = document.getElementById("leftPage");
@@ -152,20 +217,23 @@
     leafBack = document.getElementById("leafBack");
     pageLabel = document.getElementById("pageLabel");
     prevBtn = document.getElementById("prevBtn");
+    filterDock = document.getElementById("filterDock");
 
     prevBtn.addEventListener("click", goPrev);
     document.getElementById("nextBtn").addEventListener("click", goNext);
     document.getElementById("corner").addEventListener("click", goNext);
+    document.getElementById("cornerPrev").addEventListener("click", goPrev);
 
     document.addEventListener("keydown", function (e) {
       if (Codex.Overlay && Codex.Overlay.isOpen && Codex.Overlay.isOpen()) return;
       if (Codex.Search && Codex.Search.isOpen && Codex.Search.isOpen()) return;
-      if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      if (isEditable(e.target)) return;
       if (e.key === "Escape" && current.view === "build") {
         e.preventDefault();
         if (Codex.Router) Codex.Router.go({ view: "builds", page: 0 });
         return;
       }
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
       if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); goNext(); }
       if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); goPrev(); }
     });

@@ -29,18 +29,18 @@ You can also double-click `index.html`. The site uses classic scripts, relative 
 | VI · The Run | Vouchers (32), Decks (15), Booster Packs (15), Tags (24), Boss Blinds (23), Poker Hands (12), Stakes (8), Modifiers (20) |
 | VII · The Glossary | 37 terms, A–Z, four columns, a page for every term |
 
-The big sets use the **spread wall**: five columns by four rows on each page, twenty plates per page, forty per spread. Smaller sets size the wall to fit. The reference sets use a shelf list or a compact row table.
+The big sets use the **spread wall**: five columns by four rows on each page, twenty plates per page, forty per spread. Smaller sets size the wall to fit. The reference sets use a shelf list or a compact row table. Both pages of a wall share the same header height so their grids start and end on the same lines.
 
-Every plate opens a tooltip with its name, rarity, cost, effect, tags, and synergy links. Click to pin it; click again, or press **Open the full page**, for the full entry: synergy groups, the builds it belongs to, and boss counter sheets. The wall can be filtered by rarity, tag, and whether a card appears in the synergy graph; filters live in the URL.
+Every plate opens a tooltip with its name, rarity, cost, effect, tags, and synergy links. Click to pin it; click again, or press **Open the full page**, for the full entry: synergy groups, the builds it belongs to, and boss counter sheets. The wall can be filtered from the toolbar above the book by rarity, tag, and whether a card appears in the synergy graph; filters live in the URL.
 
 ## Controls
 
 - **Hover or focus** a plate for its tooltip.
 - **Click** a plate to pin the tooltip. **Click again** or **Open the full page** for the entry.
 - **Esc** unpins, closes an entry, or returns a build to the build index.
-- **Tabs** on the fore-edge jump between Jokers, Builds, Tarots, Planets, Spectrals, Reference, and the Glossary.
-- **Back / Next** or **ArrowLeft / ArrowRight** turn a spread; inside a build they step through the builds; the folded corner also turns.
-- **Fullscreen** (the corner icon beside the page controls) expands the book to the browser viewport; Esc or the same button returns. Tooltips, entries, and search still work while fullscreen.
+- **Binder tabs** across the top of the book jump between Jokers, Builds, Tarots, Planets, Spectrals, Reference, and the Glossary. Each chapter has its own colour; the active tab lifts above the binding.
+- **Back / Next** buttons flank the book; **ArrowLeft / ArrowRight** do the same, and a folded corner at either bottom corner also turns. Page keys are ignored while typing in search or choosing a filter.
+- **Fullscreen** (the icon beside the page label) expands the book to the browser viewport; Esc or the same button returns. Tooltips, entries, and search still work while fullscreen.
 - **`/`** opens search; **Enter** opens the first result; **Esc** closes. Search covers plates, terms, and builds.
 - Every view has a hash URL: `#/jokers/baron`, `#/jokers/p3`, `#/builds`, `#/builds/baron-mime`, `#/reference`, `#/glossary/ante`, and filtered walls like `#/jokers?rarity=rare&synergy=1`. Refresh and back/forward work like turning back.
 

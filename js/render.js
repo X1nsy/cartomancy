@@ -152,14 +152,15 @@
   }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
 
-  function perPage(part) {
+  function perPage(part, total) {
     var max = part.layout === "rows" ? 8 : 20;
-    return Math.max(1, Math.min(max, Math.ceil(part.entries.length / 2)));
+    var n = total == null ? part.entries.length : total;
+    return Math.max(1, Math.min(max, Math.ceil(n / 2)));
   }
-  function perSpread(part) { return perPage(part) * 2; }
+  function perSpread(part, total) { return perPage(part, total) * 2; }
   function pageCount(part, filters) {
     var total = filters ? filterEntries(part, filters).length : part.entries.length;
-    return Math.max(1, Math.ceil(total / perSpread(part)));
+    return Math.max(1, Math.ceil(total / perSpread(part, total)));
   }
 
   function wallCard(e, partId, pinned) {
@@ -178,31 +179,30 @@
       + ' aria-label="' + esc(e.name + ". " + e.effect) + '">' + inner + "</button>";
   }
 
-  function wallHead(part, start, total, full, filters) {
-    var end = Math.min(start + perPage(part), total);
+  function wallHead(part, start, total, full, size) {
+    var end = Math.min(start + size, total);
     if (!full) {
-      var range = start < total ? (start + 1) + "–" + Math.min(start + perPage(part), total) + " / " + total : total + " total";
-      return '<div class="wall-head slim"><span class="eyebrow">' + esc(part.title) + '</span><span class="wall-range">' + range + "</span></div>";
+      var range = start < total ? (start + 1) + "–" + Math.min(start + size, total) + " / " + total : total + " total";
+      return '<div class="wall-top wall-top-grid slim"><div class="wall-head slim"><span class="eyebrow">' + esc(part.title) + '</span><span class="wall-range">' + range + "</span></div></div>";
     }
     var legend = (part.legend || []).map(function (l) {
       var token = l[1] === "xmult" ? "mult" : l[1];
       return '<span class="lg"><i class="dot" style="background:var(--' + token + ')"></i>' + esc(l[0]) + "</span>";
     }).join("");
-    return '<div class="wall-head"><div><div class="eyebrow">Chapter ' + esc(part.numeral) + '</div>'
+    return '<div class="wall-top wall-top-grid"><div class="wall-head"><div><div class="eyebrow">Chapter ' + esc(part.numeral) + '</div>'
       + '<h2 class="wall-title">' + esc(part.title) + '</h2>'
       + '<p class="wall-short">' + esc(part.short) + "</p></div>"
       + '<div class="wall-meta">' + (total ? start + 1 : 0) + "–" + end + " / " + total + "</div></div>"
-      + '<div class="wall-legend">' + legend + "</div>"
-      + (part.layout === "wall" ? filterBar(part, filters, total) : "");
+      + '<div class="wall-legend">' + legend + "</div></div>";
   }
 
-  function wallPage(part, entries, start, full, folio, pinId, filters) {
-    var slice = entries.slice(start, start + perPage(part));
+  function wallPage(part, entries, start, full, folio, pinId, size) {
+    var slice = entries.slice(start, start + size);
     var cards = slice.map(function (e) { return wallCard(e, part.id, pinId === e.id); }).join("");
     var body = cards
       ? '<div class="wall">' + cards + "</div>"
       : (entries.length === 0 && full ? '<p class="gallery-note empty-wall">No cards match. Clear the filters.</p>' : "");
-    return page(wallHead(part, start, entries.length, full, filters) + body, folio);
+    return page(wallHead(part, start, entries.length, full, size) + body, folio);
   }
 
   function refRow(e, partId) {
@@ -229,7 +229,8 @@
     var filters = normFilters(state.filters);
     var entries = p.layout === "wall" ? filterEntries(p, filters) : p.entries;
     var total = entries.length;
-    var per = perSpread(p);
+    var per = perSpread(p, total);
+    var size = per / 2;
     var pages = pageCount(p, p.layout === "wall" ? filters : null);
     var page = Math.max(0, Math.min(state.page || 0, pages - 1));
     var start = page * per;
@@ -237,17 +238,19 @@
     var left, right;
     if (p.layout === "rows") {
       left = rowsPage(p, start, true, pad(page * 2 + 3));
-      right = rowsPage(p, start + perPage(p), false, pad(page * 2 + 4));
+      right = rowsPage(p, start + size, false, pad(page * 2 + 4));
     } else {
-      left = wallPage(p, entries, start, true, pad(page * 2 + 3), pinId, filters);
-      right = wallPage(p, entries, start + perPage(p), false, pad(page * 2 + 4), pinId, filters);
+      left = wallPage(p, entries, start, true, pad(page * 2 + 3), pinId, size);
+      right = wallPage(p, entries, start + size, false, pad(page * 2 + 4), pinId, size);
     }
     var end = Math.min(start + per, total);
-    var label = p.title + " · " + (total ? (start + 1) + "–" + end : "0") + " / " + total;
+    var label = p.title + " · Page " + (page + 1) + " / " + pages + " · " + (total ? (start + 1) + "–" + end + " / " + total : "0");
     if (p.layout === "wall" && filterActive(filters)) label += " · filtered";
+    var toolbar = p.layout === "wall" ? filterBar(p, filters, total) : "";
     return {
       left: left, right: right, tint: p.tint,
       label: label,
+      toolbar: toolbar,
       partId: p.id, page: page, filters: filters
     };
   }
@@ -288,7 +291,7 @@
 
   function buildPageCount() {
     var n = Syn ? Syn.archetypes.length : 0;
-    return Math.max(1, Math.ceil(n / 6));
+    return Math.max(1, Math.ceil(n / 12));
   }
 
   function buildTile(b) {
@@ -312,21 +315,21 @@
   function buildIndex(index) {
     if (!Syn) return cover();
     var list = Syn.archetypes;
-    var per = 6;
+    var per = 12;
     var pageno = Math.max(0, Math.min(index || 0, buildPageCount() - 1));
     var start = pageno * per;
     var slice = list.slice(start, start + per);
-    var left = '<div class="wall-head"><div><div class="eyebrow">Interlude</div>'
+    var left = '<div class="wall-top"><div class="wall-head"><div><div class="eyebrow">Interlude</div>'
       + '<h2 class="wall-title">The Builds</h2>'
       + '<p class="wall-short">Twelve lines through the deck: the engine, the fuel, and the card that ends the argument.</p></div>'
-      + '<div class="wall-meta">' + (start + 1) + "–" + Math.min(start + per, list.length) + " / " + list.length + "</div></div>"
+      + '<div class="wall-meta">' + (start + 1) + "–" + Math.min(start + per, list.length) + " / " + list.length + "</div></div></div>"
       + '<p class="build-intro">Open a line to see its core, its enablers, its payoff, and the blinds that break it.</p>'
-      + '<div class="build-grid">' + slice.map(buildTile).join("") + "</div>";
-    var right = '<div class="wall-head slim"><span class="eyebrow">The Builds · continued</span><span class="wall-range">' + list.length + " lines</span></div>"
-      + '<div class="build-grid">' + list.slice(start + per, start + per * 2).map(buildTile).join("") + "</div>";
+      + '<div class="build-grid">' + slice.slice(0, 6).map(buildTile).join("") + "</div>";
+    var right = '<div class="wall-top slim"><div class="wall-head slim"><span class="eyebrow">The Builds · continued</span><span class="wall-range">' + list.length + " lines</span></div></div>"
+      + '<div class="build-grid">' + slice.slice(6).map(buildTile).join("") + "</div>";
     return {
       left: page(left, pad(pageno * 2 + 1)), right: page(right, pad(pageno * 2 + 2)),
-      tint: "145,96,55", label: "Builds · " + (start + 1) + "–" + Math.min(start + per, list.length) + " / " + list.length
+      tint: "145,96,55", label: "Builds · Page " + (pageno + 1) + " / " + buildPageCount() + " · " + (start + 1) + "–" + Math.min(start + per, list.length) + " / " + list.length
     };
   }
 

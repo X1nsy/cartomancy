@@ -29,7 +29,7 @@
       active = REF.indexOf(state.partId) >= 0 ? "reference" : state.partId;
     } else if (state && state.view === "reference") active = "reference";
     else if (state && (state.view === "glossary" || state.view === "term")) active = "glossary";
-    document.querySelectorAll(".edge-tab").forEach(function (b) {
+    document.querySelectorAll(".chapter-tab").forEach(function (b) {
       var on = b.getAttribute("data-tab") === active;
       b.classList.toggle("on", on);
       if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
@@ -40,10 +40,10 @@
     var nav = document.getElementById("tabs");
     if (!nav) return;
     nav.innerHTML = TABS.map(function (t) {
-      return '<button class="edge-tab" type="button" data-tab="' + t.id + '">' + t.label + "</button>";
+      return '<button class="chapter-tab" type="button" data-tab="' + t.id + '">' + t.label + "</button>";
     }).join("");
     nav.addEventListener("click", function (e) {
-      var b = e.target.closest ? e.target.closest(".edge-tab") : null;
+      var b = e.target.closest ? e.target.closest(".chapter-tab") : null;
       if (!b) return;
       Codex.Router.go(routeForTab(b.getAttribute("data-tab")));
     });
