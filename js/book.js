@@ -6,7 +6,7 @@
 
   var current = { view: "cover" };
   var busy = false;
-  var leftPage, rightPage, leaf, leafFront, leafBack, pageLabel;
+  var leftPage, rightPage, leaf, leafFront, leafBack, pageLabel, prevBtn;
 
   var MAIN = ["jokers", "tarots", "planets", "spectrals"];
   var REF = (window.CODEX && window.CODEX.reference) || [];
@@ -87,6 +87,7 @@
   function apply(state, s) {
     document.documentElement.style.setProperty("--tint", s.tint || "58,120,92");
     if (pageLabel) pageLabel.textContent = s.label || "";
+    if (prevBtn) prevBtn.disabled = !state || state.view === "cover";
     if (Codex.Tabs) Codex.Tabs.set(state);
   }
 
@@ -150,8 +151,9 @@
     leafFront = document.getElementById("leafFront");
     leafBack = document.getElementById("leafBack");
     pageLabel = document.getElementById("pageLabel");
+    prevBtn = document.getElementById("prevBtn");
 
-    document.getElementById("prevBtn").addEventListener("click", goPrev);
+    prevBtn.addEventListener("click", goPrev);
     document.getElementById("nextBtn").addEventListener("click", goNext);
     document.getElementById("corner").addEventListener("click", goNext);
 

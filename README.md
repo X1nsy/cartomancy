@@ -39,7 +39,8 @@ Every plate opens a tooltip with its name, rarity, cost, effect, tags, and syner
 - **Click** a plate to pin the tooltip. **Click again** or **Open the full page** for the entry.
 - **Esc** unpins, closes an entry, or returns a build to the build index.
 - **Tabs** on the fore-edge jump between Jokers, Builds, Tarots, Planets, Spectrals, Reference, and the Glossary.
-- **ArrowLeft / ArrowRight** (or the buttons) turn a spread; inside a build they step through the builds; the folded corner also turns.
+- **Back / Next** or **ArrowLeft / ArrowRight** turn a spread; inside a build they step through the builds; the folded corner also turns.
+- **Fullscreen** (the corner icon beside the page controls) expands the book to the browser viewport; Esc or the same button returns. Tooltips, entries, and search still work while fullscreen.
 - **`/`** opens search; **Enter** opens the first result; **Esc** closes. Search covers plates, terms, and builds.
 - Every view has a hash URL: `#/jokers/baron`, `#/jokers/p3`, `#/builds`, `#/builds/baron-mime`, `#/reference`, `#/glossary/ante`, and filtered walls like `#/jokers?rarity=rare&synergy=1`. Refresh and back/forward work like turning back.
 
@@ -58,6 +59,7 @@ js/synergy.js         synergy lookup helpers
 js/render.js          every spread and overlay as HTML
 js/overlay.js         hover tooltip, pin, entry modal, synergy links
 js/book.js            paint, 3D flip, next/prev, keyboard
+js/fullscreen.js      fullscreen reader and theater fallback
 js/router.js          hash parse/build/navigate
 js/search.js          search index and modal
 js/app.js             tabs, delegated clicks, boot

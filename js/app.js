@@ -146,6 +146,7 @@
     Tabs.init();
     Codex.Search.init();
     Codex.Overlay.init();
+    Codex.Fullscreen.init();
     Codex.Book.init();
     Codex.Router.bind();
     Codex.Book.paint(Codex.Router.parse(window.location.hash));

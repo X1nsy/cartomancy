@@ -5,10 +5,10 @@
   --page-2:#10131a;
   --ink:#0c0e13;
   --gold:#d9b45a;
-  --gold-dim:#a07c2c;
-  --bone:#efe4c8;
-  --bone-dim:#c9bfa6;
-  --muted:#8f866f;
+  --gold-dim:#bc9542;
+  --bone:#f4ead2;
+  --bone-dim:#d8ceb6;
+  --muted:#aaa18a;
   --chips:#3aa0f0;
   --mult:#ff5d55;
   --money:#ffb020;
@@ -39,7 +39,8 @@ body{
   margin:0;
   min-height:100%;
   font-family:var(--body);
-  font-size:15px;
+  font-size:16px;
+  line-height:1.5;
   letter-spacing:.01em;
   color:var(--bone);
   background:#070f0c;
