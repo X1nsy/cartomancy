@@ -1,0 +1,2370 @@
+[
+  {
+    "part": "jokers",
+    "id": "joker",
+    "file": "Joker.png",
+    "url": "https://balatrowiki.org/images/Joker.png",
+    "status": "exists",
+    "bytes": 821
+  },
+  {
+    "part": "jokers",
+    "id": "greedy-joker",
+    "file": "Greedy_Joker.png",
+    "url": "https://balatrowiki.org/images/Greedy_Joker.png",
+    "status": "exists",
+    "bytes": 1183
+  },
+  {
+    "part": "jokers",
+    "id": "lusty-joker",
+    "file": "Lusty_Joker.png",
+    "url": "https://balatrowiki.org/images/Lusty_Joker.png",
+    "status": "exists",
+    "bytes": 1160
+  },
+  {
+    "part": "jokers",
+    "id": "wrathful-joker",
+    "file": "Wrathful_Joker.png",
+    "url": "https://balatrowiki.org/images/Wrathful_Joker.png",
+    "status": "exists",
+    "bytes": 1222
+  },
+  {
+    "part": "jokers",
+    "id": "gluttonous-joker",
+    "file": "Gluttonous_Joker.png",
+    "url": "https://balatrowiki.org/images/Gluttonous_Joker.png",
+    "status": "exists",
+    "bytes": 1131
+  },
+  {
+    "part": "jokers",
+    "id": "jolly-joker",
+    "file": "Jolly_Joker.png",
+    "url": "https://balatrowiki.org/images/Jolly_Joker.png",
+    "status": "exists",
+    "bytes": 869
+  },
+  {
+    "part": "jokers",
+    "id": "zany-joker",
+    "file": "Zany_Joker.png",
+    "url": "https://balatrowiki.org/images/Zany_Joker.png",
+    "status": "exists",
+    "bytes": 880
+  },
+  {
+    "part": "jokers",
+    "id": "mad-joker",
+    "file": "Mad_Joker.png",
+    "url": "https://balatrowiki.org/images/Mad_Joker.png",
+    "status": "exists",
+    "bytes": 924
+  },
+  {
+    "part": "jokers",
+    "id": "crazy-joker",
+    "file": "Crazy_Joker.png",
+    "url": "https://balatrowiki.org/images/Crazy_Joker.png",
+    "status": "exists",
+    "bytes": 939
+  },
+  {
+    "part": "jokers",
+    "id": "droll-joker",
+    "file": "Droll_Joker.png",
+    "url": "https://balatrowiki.org/images/Droll_Joker.png",
+    "status": "exists",
+    "bytes": 927
+  },
+  {
+    "part": "jokers",
+    "id": "sly-joker",
+    "file": "Sly_Joker.png",
+    "url": "https://balatrowiki.org/images/Sly_Joker.png",
+    "status": "exists",
+    "bytes": 853
+  },
+  {
+    "part": "jokers",
+    "id": "wily-joker",
+    "file": "Wily_Joker.png",
+    "url": "https://balatrowiki.org/images/Wily_Joker.png",
+    "status": "exists",
+    "bytes": 862
+  },
+  {
+    "part": "jokers",
+    "id": "clever-joker",
+    "file": "Clever_Joker.png",
+    "url": "https://balatrowiki.org/images/Clever_Joker.png",
+    "status": "exists",
+    "bytes": 906
+  },
+  {
+    "part": "jokers",
+    "id": "devious-joker",
+    "file": "Devious_Joker.png",
+    "url": "https://balatrowiki.org/images/Devious_Joker.png",
+    "status": "exists",
+    "bytes": 929
+  },
+  {
+    "part": "jokers",
+    "id": "crafty-joker",
+    "file": "Crafty_Joker.png",
+    "url": "https://balatrowiki.org/images/Crafty_Joker.png",
+    "status": "exists",
+    "bytes": 920
+  },
+  {
+    "part": "jokers",
+    "id": "half-joker",
+    "file": "Half_Joker.png",
+    "url": "https://balatrowiki.org/images/Half_Joker.png",
+    "status": "exists",
+    "bytes": 882
+  },
+  {
+    "part": "jokers",
+    "id": "joker-stencil",
+    "file": "Joker_Stencil.png",
+    "url": "https://balatrowiki.org/images/Joker_Stencil.png",
+    "status": "exists",
+    "bytes": 670
+  },
+  {
+    "part": "jokers",
+    "id": "four-fingers",
+    "file": "Four_Fingers.png",
+    "url": "https://balatrowiki.org/images/Four_Fingers.png",
+    "status": "exists",
+    "bytes": 2728
+  },
+  {
+    "part": "jokers",
+    "id": "mime",
+    "file": "Mime.png",
+    "url": "https://balatrowiki.org/images/Mime.png",
+    "status": "exists",
+    "bytes": 724
+  },
+  {
+    "part": "jokers",
+    "id": "credit-card",
+    "file": "Credit_Card.png",
+    "url": "https://balatrowiki.org/images/Credit_Card.png",
+    "status": "exists",
+    "bytes": 1058
+  },
+  {
+    "part": "jokers",
+    "id": "ceremonial-dagger",
+    "file": "Ceremonial_Dagger.png",
+    "url": "https://balatrowiki.org/images/Ceremonial_Dagger.png",
+    "status": "exists",
+    "bytes": 1810
+  },
+  {
+    "part": "jokers",
+    "id": "banner",
+    "file": "Banner.png",
+    "url": "https://balatrowiki.org/images/Banner.png",
+    "status": "exists",
+    "bytes": 1110
+  },
+  {
+    "part": "jokers",
+    "id": "mystic-summit",
+    "file": "Mystic_Summit.png",
+    "url": "https://balatrowiki.org/images/Mystic_Summit.png",
+    "status": "exists",
+    "bytes": 1682
+  },
+  {
+    "part": "jokers",
+    "id": "marble-joker",
+    "file": "Marble_Joker.png",
+    "url": "https://balatrowiki.org/images/Marble_Joker.png",
+    "status": "exists",
+    "bytes": 1379
+  },
+  {
+    "part": "jokers",
+    "id": "loyalty-card",
+    "file": "Loyalty_Card.png",
+    "url": "https://balatrowiki.org/images/Loyalty_Card.png",
+    "status": "exists",
+    "bytes": 1304
+  },
+  {
+    "part": "jokers",
+    "id": "8-ball",
+    "file": "8_Ball.png",
+    "url": "https://balatrowiki.org/images/8_Ball.png",
+    "status": "exists",
+    "bytes": 1357
+  },
+  {
+    "part": "jokers",
+    "id": "misprint",
+    "file": "Misprint.png",
+    "url": "https://balatrowiki.org/images/Misprint.png",
+    "status": "exists",
+    "bytes": 879
+  },
+  {
+    "part": "jokers",
+    "id": "dusk",
+    "file": "Dusk.png",
+    "url": "https://balatrowiki.org/images/Dusk.png",
+    "status": "exists",
+    "bytes": 1953
+  },
+  {
+    "part": "jokers",
+    "id": "raised-fist",
+    "file": "Raised_Fist.png",
+    "url": "https://balatrowiki.org/images/Raised_Fist.png",
+    "status": "exists",
+    "bytes": 978
+  },
+  {
+    "part": "jokers",
+    "id": "chaos-the-clown",
+    "file": "Chaos_the_Clown.png",
+    "url": "https://balatrowiki.org/images/Chaos_the_Clown.png",
+    "status": "exists",
+    "bytes": 1079
+  },
+  {
+    "part": "jokers",
+    "id": "fibonacci",
+    "file": "Fibonacci.png",
+    "url": "https://balatrowiki.org/images/Fibonacci.png",
+    "status": "exists",
+    "bytes": 932
+  },
+  {
+    "part": "jokers",
+    "id": "steel-joker",
+    "file": "Steel_Joker.png",
+    "url": "https://balatrowiki.org/images/Steel_Joker.png",
+    "status": "exists",
+    "bytes": 1161
+  },
+  {
+    "part": "jokers",
+    "id": "scary-face",
+    "file": "Scary_Face.png",
+    "url": "https://balatrowiki.org/images/Scary_Face.png",
+    "status": "exists",
+    "bytes": 754
+  },
+  {
+    "part": "jokers",
+    "id": "abstract-joker",
+    "file": "Abstract_Joker.png",
+    "url": "https://balatrowiki.org/images/Abstract_Joker.png",
+    "status": "exists",
+    "bytes": 884
+  },
+  {
+    "part": "jokers",
+    "id": "delayed-gratification",
+    "file": "Delayed_Gratification.png",
+    "url": "https://balatrowiki.org/images/Delayed_Gratification.png",
+    "status": "exists",
+    "bytes": 2734
+  },
+  {
+    "part": "jokers",
+    "id": "hack",
+    "file": "Hack.png",
+    "url": "https://balatrowiki.org/images/Hack.png",
+    "status": "exists",
+    "bytes": 1411
+  },
+  {
+    "part": "jokers",
+    "id": "pareidolia",
+    "file": "Pareidolia.png",
+    "url": "https://balatrowiki.org/images/Pareidolia.png",
+    "status": "exists",
+    "bytes": 1537
+  },
+  {
+    "part": "jokers",
+    "id": "gros-michel",
+    "file": "Gros_Michel.png",
+    "url": "https://balatrowiki.org/images/Gros_Michel.png",
+    "status": "exists",
+    "bytes": 2580
+  },
+  {
+    "part": "jokers",
+    "id": "even-steven",
+    "file": "Even_Steven.png",
+    "url": "https://balatrowiki.org/images/Even_Steven.png",
+    "status": "exists",
+    "bytes": 783
+  },
+  {
+    "part": "jokers",
+    "id": "odd-todd",
+    "file": "Odd_Todd.png",
+    "url": "https://balatrowiki.org/images/Odd_Todd.png",
+    "status": "exists",
+    "bytes": 753
+  },
+  {
+    "part": "jokers",
+    "id": "scholar",
+    "file": "Scholar.png",
+    "url": "https://balatrowiki.org/images/Scholar.png",
+    "status": "exists",
+    "bytes": 1116
+  },
+  {
+    "part": "jokers",
+    "id": "business-card",
+    "file": "Business_Card.png",
+    "url": "https://balatrowiki.org/images/Business_Card.png",
+    "status": "exists",
+    "bytes": 650
+  },
+  {
+    "part": "jokers",
+    "id": "supernova",
+    "file": "Supernova.png",
+    "url": "https://balatrowiki.org/images/Supernova.png",
+    "status": "exists",
+    "bytes": 2842
+  },
+  {
+    "part": "jokers",
+    "id": "ride-the-bus",
+    "file": "Ride_the_Bus.png",
+    "url": "https://balatrowiki.org/images/Ride_the_Bus.png",
+    "status": "exists",
+    "bytes": 961
+  },
+  {
+    "part": "jokers",
+    "id": "space-joker",
+    "file": "Space_Joker.png",
+    "url": "https://balatrowiki.org/images/Space_Joker.png",
+    "status": "exists",
+    "bytes": 937
+  },
+  {
+    "part": "jokers",
+    "id": "egg",
+    "file": "Egg.png",
+    "url": "https://balatrowiki.org/images/Egg.png",
+    "status": "exists",
+    "bytes": 900
+  },
+  {
+    "part": "jokers",
+    "id": "burglar",
+    "file": "Burglar.png",
+    "url": "https://balatrowiki.org/images/Burglar.png",
+    "status": "exists",
+    "bytes": 807
+  },
+  {
+    "part": "jokers",
+    "id": "blackboard",
+    "file": "Blackboard.png",
+    "url": "https://balatrowiki.org/images/Blackboard.png",
+    "status": "exists",
+    "bytes": 2193
+  },
+  {
+    "part": "jokers",
+    "id": "runner",
+    "file": "Runner.png",
+    "url": "https://balatrowiki.org/images/Runner.png",
+    "status": "exists",
+    "bytes": 1105
+  },
+  {
+    "part": "jokers",
+    "id": "ice-cream",
+    "file": "Ice_Cream.png",
+    "url": "https://balatrowiki.org/images/Ice_Cream.png",
+    "status": "exists",
+    "bytes": 2296
+  },
+  {
+    "part": "jokers",
+    "id": "dna",
+    "file": "DNA.png",
+    "url": "https://balatrowiki.org/images/DNA.png",
+    "status": "exists",
+    "bytes": 891
+  },
+  {
+    "part": "jokers",
+    "id": "splash",
+    "file": "Splash.png",
+    "url": "https://balatrowiki.org/images/Splash.png",
+    "status": "exists",
+    "bytes": 2110
+  },
+  {
+    "part": "jokers",
+    "id": "blue-joker",
+    "file": "Blue_Joker.png",
+    "url": "https://balatrowiki.org/images/Blue_Joker.png",
+    "status": "exists",
+    "bytes": 1472
+  },
+  {
+    "part": "jokers",
+    "id": "sixth-sense",
+    "file": "Sixth_Sense.png",
+    "url": "https://balatrowiki.org/images/Sixth_Sense.png",
+    "status": "exists",
+    "bytes": 1073
+  },
+  {
+    "part": "jokers",
+    "id": "constellation",
+    "file": "Constellation.png",
+    "url": "https://balatrowiki.org/images/Constellation.png",
+    "status": "exists",
+    "bytes": 2041
+  },
+  {
+    "part": "jokers",
+    "id": "hiker",
+    "file": "Hiker.png",
+    "url": "https://balatrowiki.org/images/Hiker.png",
+    "status": "exists",
+    "bytes": 1320
+  },
+  {
+    "part": "jokers",
+    "id": "faceless-joker",
+    "file": "Faceless_Joker.png",
+    "url": "https://balatrowiki.org/images/Faceless_Joker.png",
+    "status": "exists",
+    "bytes": 770
+  },
+  {
+    "part": "jokers",
+    "id": "green-joker",
+    "file": "Green_Joker.png",
+    "url": "https://balatrowiki.org/images/Green_Joker.png",
+    "status": "exists",
+    "bytes": 896
+  },
+  {
+    "part": "jokers",
+    "id": "superposition",
+    "file": "Superposition.png",
+    "url": "https://balatrowiki.org/images/Superposition.png",
+    "status": "exists",
+    "bytes": 5874
+  },
+  {
+    "part": "jokers",
+    "id": "to-do-list",
+    "file": "To_Do_List.png",
+    "url": "https://balatrowiki.org/images/To_Do_List.png",
+    "status": "exists",
+    "bytes": 2239
+  },
+  {
+    "part": "jokers",
+    "id": "cavendish",
+    "file": "Cavendish.png",
+    "url": "https://balatrowiki.org/images/Cavendish.png",
+    "status": "exists",
+    "bytes": 6400
+  },
+  {
+    "part": "jokers",
+    "id": "card-sharp",
+    "file": "Card_Sharp.png",
+    "url": "https://balatrowiki.org/images/Card_Sharp.png",
+    "status": "exists",
+    "bytes": 895
+  },
+  {
+    "part": "jokers",
+    "id": "red-card",
+    "file": "Red_Card.png",
+    "url": "https://balatrowiki.org/images/Red_Card.png",
+    "status": "exists",
+    "bytes": 5724
+  },
+  {
+    "part": "jokers",
+    "id": "madness",
+    "file": "Madness.png",
+    "url": "https://balatrowiki.org/images/Madness.png",
+    "status": "exists",
+    "bytes": 3351
+  },
+  {
+    "part": "jokers",
+    "id": "square-joker",
+    "file": "Square_Joker.png",
+    "url": "https://balatrowiki.org/images/Square_Joker.png",
+    "status": "exists",
+    "bytes": 591
+  },
+  {
+    "part": "jokers",
+    "id": "riff-raff",
+    "file": "Riff-Raff.png",
+    "url": "https://balatrowiki.org/images/Riff-Raff.png",
+    "status": "exists",
+    "bytes": 579
+  },
+  {
+    "part": "jokers",
+    "id": "vampire",
+    "file": "Vampire.png",
+    "url": "https://balatrowiki.org/images/Vampire.png",
+    "status": "exists",
+    "bytes": 1129
+  },
+  {
+    "part": "jokers",
+    "id": "shortcut",
+    "file": "Shortcut.png",
+    "url": "https://balatrowiki.org/images/Shortcut.png",
+    "status": "exists",
+    "bytes": 5106
+  },
+  {
+    "part": "jokers",
+    "id": "hologram",
+    "file": "Hologram.png",
+    "url": "https://balatrowiki.org/images/Hologram.png",
+    "status": "exists",
+    "bytes": 21254
+  },
+  {
+    "part": "jokers",
+    "id": "vagabond",
+    "file": "Vagabond.png",
+    "url": "https://balatrowiki.org/images/Vagabond.png",
+    "status": "exists",
+    "bytes": 6095
+  },
+  {
+    "part": "jokers",
+    "id": "baron",
+    "file": "Baron.png",
+    "url": "https://balatrowiki.org/images/Baron.png",
+    "status": "exists",
+    "bytes": 1388
+  },
+  {
+    "part": "jokers",
+    "id": "cloud-9",
+    "file": "Cloud_9.png",
+    "url": "https://balatrowiki.org/images/Cloud_9.png",
+    "status": "exists",
+    "bytes": 2286
+  },
+  {
+    "part": "jokers",
+    "id": "rocket",
+    "file": "Rocket.png",
+    "url": "https://balatrowiki.org/images/Rocket.png",
+    "status": "exists",
+    "bytes": 3673
+  },
+  {
+    "part": "jokers",
+    "id": "obelisk",
+    "file": "Obelisk.png",
+    "url": "https://balatrowiki.org/images/Obelisk.png",
+    "status": "exists",
+    "bytes": 6214
+  },
+  {
+    "part": "jokers",
+    "id": "midas-mask",
+    "file": "Midas_Mask.png",
+    "url": "https://balatrowiki.org/images/Midas_Mask.png",
+    "status": "exists",
+    "bytes": 2535
+  },
+  {
+    "part": "jokers",
+    "id": "luchador",
+    "file": "Luchador.png",
+    "url": "https://balatrowiki.org/images/Luchador.png",
+    "status": "exists",
+    "bytes": 890
+  },
+  {
+    "part": "jokers",
+    "id": "photograph",
+    "file": "Photograph.png",
+    "url": "https://balatrowiki.org/images/Photograph.png",
+    "status": "exists",
+    "bytes": 8566
+  },
+  {
+    "part": "jokers",
+    "id": "gift-card",
+    "file": "Gift_Card.png",
+    "url": "https://balatrowiki.org/images/Gift_Card.png",
+    "status": "exists",
+    "bytes": 867
+  },
+  {
+    "part": "jokers",
+    "id": "turtle-bean",
+    "file": "Turtle_Bean.png",
+    "url": "https://balatrowiki.org/images/Turtle_Bean.png",
+    "status": "exists",
+    "bytes": 2012
+  },
+  {
+    "part": "jokers",
+    "id": "erosion",
+    "file": "Erosion.png",
+    "url": "https://balatrowiki.org/images/Erosion.png",
+    "status": "exists",
+    "bytes": 2278
+  },
+  {
+    "part": "jokers",
+    "id": "reserved-parking",
+    "file": "Reserved_Parking.png",
+    "url": "https://balatrowiki.org/images/Reserved_Parking.png",
+    "status": "exists",
+    "bytes": 577
+  },
+  {
+    "part": "jokers",
+    "id": "mail-in-rebate",
+    "file": "Mail-In_Rebate.png",
+    "url": "https://balatrowiki.org/images/Mail-In_Rebate.png",
+    "status": "exists",
+    "bytes": 1380
+  },
+  {
+    "part": "jokers",
+    "id": "to-the-moon",
+    "file": "To_the_Moon.png",
+    "url": "https://balatrowiki.org/images/To_the_Moon.png",
+    "status": "exists",
+    "bytes": 1630
+  },
+  {
+    "part": "jokers",
+    "id": "hallucination",
+    "file": "Hallucination.png",
+    "url": "https://balatrowiki.org/images/Hallucination.png",
+    "status": "exists",
+    "bytes": 1021
+  },
+  {
+    "part": "jokers",
+    "id": "fortune-teller",
+    "file": "Fortune_Teller.png",
+    "url": "https://balatrowiki.org/images/Fortune_Teller.png",
+    "status": "exists",
+    "bytes": 807
+  },
+  {
+    "part": "jokers",
+    "id": "juggler",
+    "file": "Juggler.png",
+    "url": "https://balatrowiki.org/images/Juggler.png",
+    "status": "exists",
+    "bytes": 1064
+  },
+  {
+    "part": "jokers",
+    "id": "drunkard",
+    "file": "Drunkard.png",
+    "url": "https://balatrowiki.org/images/Drunkard.png",
+    "status": "exists",
+    "bytes": 1027
+  },
+  {
+    "part": "jokers",
+    "id": "stone-joker",
+    "file": "Stone_Joker.png",
+    "url": "https://balatrowiki.org/images/Stone_Joker.png",
+    "status": "exists",
+    "bytes": 2903
+  },
+  {
+    "part": "jokers",
+    "id": "golden-joker",
+    "file": "Golden_Joker.png",
+    "url": "https://balatrowiki.org/images/Golden_Joker.png",
+    "status": "exists",
+    "bytes": 876
+  },
+  {
+    "part": "jokers",
+    "id": "lucky-cat",
+    "file": "Lucky_Cat.png",
+    "url": "https://balatrowiki.org/images/Lucky_Cat.png",
+    "status": "exists",
+    "bytes": 1268
+  },
+  {
+    "part": "jokers",
+    "id": "baseball-card",
+    "file": "Baseball_Card.png",
+    "url": "https://balatrowiki.org/images/Baseball_Card.png",
+    "status": "exists",
+    "bytes": 2850
+  },
+  {
+    "part": "jokers",
+    "id": "bull",
+    "file": "Bull.png",
+    "url": "https://balatrowiki.org/images/Bull.png",
+    "status": "exists",
+    "bytes": 1128
+  },
+  {
+    "part": "jokers",
+    "id": "diet-cola",
+    "file": "Diet_Cola.png",
+    "url": "https://balatrowiki.org/images/Diet_Cola.png",
+    "status": "exists",
+    "bytes": 4842
+  },
+  {
+    "part": "jokers",
+    "id": "trading-card",
+    "file": "Trading_Card.png",
+    "url": "https://balatrowiki.org/images/Trading_Card.png",
+    "status": "exists",
+    "bytes": 6944
+  },
+  {
+    "part": "jokers",
+    "id": "flash-card",
+    "file": "Flash_Card.png",
+    "url": "https://balatrowiki.org/images/Flash_Card.png",
+    "status": "exists",
+    "bytes": 808
+  },
+  {
+    "part": "jokers",
+    "id": "popcorn",
+    "file": "Popcorn.png",
+    "url": "https://balatrowiki.org/images/Popcorn.png",
+    "status": "exists",
+    "bytes": 1994
+  },
+  {
+    "part": "jokers",
+    "id": "spare-trousers",
+    "file": "Spare_Trousers.png",
+    "url": "https://balatrowiki.org/images/Spare_Trousers.png",
+    "status": "exists",
+    "bytes": 3213
+  },
+  {
+    "part": "jokers",
+    "id": "ancient-joker",
+    "file": "Ancient_Joker.png",
+    "url": "https://balatrowiki.org/images/Ancient_Joker.png",
+    "status": "exists",
+    "bytes": 2667
+  },
+  {
+    "part": "jokers",
+    "id": "ramen",
+    "file": "Ramen.png",
+    "url": "https://balatrowiki.org/images/Ramen.png",
+    "status": "exists",
+    "bytes": 1922
+  },
+  {
+    "part": "jokers",
+    "id": "walkie-talkie",
+    "file": "Walkie_Talkie.png",
+    "url": "https://balatrowiki.org/images/Walkie_Talkie.png",
+    "status": "exists",
+    "bytes": 4003
+  },
+  {
+    "part": "jokers",
+    "id": "seltzer",
+    "file": "Seltzer.png",
+    "url": "https://balatrowiki.org/images/Seltzer.png",
+    "status": "exists",
+    "bytes": 1799
+  },
+  {
+    "part": "jokers",
+    "id": "castle",
+    "file": "Castle.png",
+    "url": "https://balatrowiki.org/images/Castle.png",
+    "status": "exists",
+    "bytes": 1832
+  },
+  {
+    "part": "jokers",
+    "id": "smiley-face",
+    "file": "Smiley_Face.png",
+    "url": "https://balatrowiki.org/images/Smiley_Face.png",
+    "status": "exists",
+    "bytes": 3048
+  },
+  {
+    "part": "jokers",
+    "id": "campfire",
+    "file": "Campfire.png",
+    "url": "https://balatrowiki.org/images/Campfire.png",
+    "status": "exists",
+    "bytes": 6067
+  },
+  {
+    "part": "jokers",
+    "id": "golden-ticket",
+    "file": "Golden_Ticket.png",
+    "url": "https://balatrowiki.org/images/Golden_Ticket.png",
+    "status": "exists",
+    "bytes": 1079
+  },
+  {
+    "part": "jokers",
+    "id": "mr-bones",
+    "file": "Mr._Bones.png",
+    "url": "https://balatrowiki.org/images/Mr._Bones.png",
+    "status": "exists",
+    "bytes": 777
+  },
+  {
+    "part": "jokers",
+    "id": "acrobat",
+    "file": "Acrobat.png",
+    "url": "https://balatrowiki.org/images/Acrobat.png",
+    "status": "exists",
+    "bytes": 708
+  },
+  {
+    "part": "jokers",
+    "id": "sock-and-buskin",
+    "file": "Sock_and_Buskin.png",
+    "url": "https://balatrowiki.org/images/Sock_and_Buskin.png",
+    "status": "exists",
+    "bytes": 523
+  },
+  {
+    "part": "jokers",
+    "id": "swashbuckler",
+    "file": "Swashbuckler.png",
+    "url": "https://balatrowiki.org/images/Swashbuckler.png",
+    "status": "exists",
+    "bytes": 1050
+  },
+  {
+    "part": "jokers",
+    "id": "troubadour",
+    "file": "Troubadour.png",
+    "url": "https://balatrowiki.org/images/Troubadour.png",
+    "status": "exists",
+    "bytes": 1430
+  },
+  {
+    "part": "jokers",
+    "id": "certificate",
+    "file": "Certificate.png",
+    "url": "https://balatrowiki.org/images/Certificate.png",
+    "status": "exists",
+    "bytes": 1488
+  },
+  {
+    "part": "jokers",
+    "id": "smeared-joker",
+    "file": "Smeared_Joker.png",
+    "url": "https://balatrowiki.org/images/Smeared_Joker.png",
+    "status": "exists",
+    "bytes": 1102
+  },
+  {
+    "part": "jokers",
+    "id": "throwback",
+    "file": "Throwback.png",
+    "url": "https://balatrowiki.org/images/Throwback.png",
+    "status": "exists",
+    "bytes": 1945
+  },
+  {
+    "part": "jokers",
+    "id": "hanging-chad",
+    "file": "Hanging_Chad.png",
+    "url": "https://balatrowiki.org/images/Hanging_Chad.png",
+    "status": "exists",
+    "bytes": 1067
+  },
+  {
+    "part": "jokers",
+    "id": "rough-gem",
+    "file": "Rough_Gem.png",
+    "url": "https://balatrowiki.org/images/Rough_Gem.png",
+    "status": "exists",
+    "bytes": 1790
+  },
+  {
+    "part": "jokers",
+    "id": "bloodstone",
+    "file": "Bloodstone.png",
+    "url": "https://balatrowiki.org/images/Bloodstone.png",
+    "status": "exists",
+    "bytes": 2347
+  },
+  {
+    "part": "jokers",
+    "id": "arrowhead",
+    "file": "Arrowhead.png",
+    "url": "https://balatrowiki.org/images/Arrowhead.png",
+    "status": "exists",
+    "bytes": 1518
+  },
+  {
+    "part": "jokers",
+    "id": "onyx-agate",
+    "file": "Onyx_Agate.png",
+    "url": "https://balatrowiki.org/images/Onyx_Agate.png",
+    "status": "exists",
+    "bytes": 1877
+  },
+  {
+    "part": "jokers",
+    "id": "glass-joker",
+    "file": "Glass_Joker.png",
+    "url": "https://balatrowiki.org/images/Glass_Joker.png",
+    "status": "exists",
+    "bytes": 1845
+  },
+  {
+    "part": "jokers",
+    "id": "showman",
+    "file": "Showman.png",
+    "url": "https://balatrowiki.org/images/Showman.png",
+    "status": "exists",
+    "bytes": 936
+  },
+  {
+    "part": "jokers",
+    "id": "flower-pot",
+    "file": "Flower_Pot.png",
+    "url": "https://balatrowiki.org/images/Flower_Pot.png",
+    "status": "exists",
+    "bytes": 1804
+  },
+  {
+    "part": "jokers",
+    "id": "blueprint",
+    "file": "Blueprint.png",
+    "url": "https://balatrowiki.org/images/Blueprint.png",
+    "status": "exists",
+    "bytes": 1154
+  },
+  {
+    "part": "jokers",
+    "id": "wee-joker",
+    "file": "Wee_Joker.png",
+    "url": "https://balatrowiki.org/images/Wee_Joker.png",
+    "status": "exists",
+    "bytes": 2529
+  },
+  {
+    "part": "jokers",
+    "id": "merry-andy",
+    "file": "Merry_Andy.png",
+    "url": "https://balatrowiki.org/images/Merry_Andy.png",
+    "status": "exists",
+    "bytes": 1013
+  },
+  {
+    "part": "jokers",
+    "id": "oops-all-6s",
+    "file": "Oops!_All_6s.png",
+    "url": "https://balatrowiki.org/images/Oops!_All_6s.png",
+    "status": "exists",
+    "bytes": 1713
+  },
+  {
+    "part": "jokers",
+    "id": "the-idol",
+    "file": "The_Idol.png",
+    "url": "https://balatrowiki.org/images/The_Idol.png",
+    "status": "exists",
+    "bytes": 1185
+  },
+  {
+    "part": "jokers",
+    "id": "seeing-double",
+    "file": "Seeing_Double.png",
+    "url": "https://balatrowiki.org/images/Seeing_Double.png",
+    "status": "exists",
+    "bytes": 3805
+  },
+  {
+    "part": "jokers",
+    "id": "matador",
+    "file": "Matador.png",
+    "url": "https://balatrowiki.org/images/Matador.png",
+    "status": "exists",
+    "bytes": 1752
+  },
+  {
+    "part": "jokers",
+    "id": "hit-the-road",
+    "file": "Hit_the_Road.png",
+    "url": "https://balatrowiki.org/images/Hit_the_Road.png",
+    "status": "exists",
+    "bytes": 2021
+  },
+  {
+    "part": "jokers",
+    "id": "the-duo",
+    "file": "The_Duo.png",
+    "url": "https://balatrowiki.org/images/The_Duo.png",
+    "status": "exists",
+    "bytes": 1120
+  },
+  {
+    "part": "jokers",
+    "id": "the-trio",
+    "file": "The_Trio.png",
+    "url": "https://balatrowiki.org/images/The_Trio.png",
+    "status": "exists",
+    "bytes": 1119
+  },
+  {
+    "part": "jokers",
+    "id": "the-family",
+    "file": "The_Family.png",
+    "url": "https://balatrowiki.org/images/The_Family.png",
+    "status": "exists",
+    "bytes": 1147
+  },
+  {
+    "part": "jokers",
+    "id": "the-order",
+    "file": "The_Order.png",
+    "url": "https://balatrowiki.org/images/The_Order.png",
+    "status": "exists",
+    "bytes": 1140
+  },
+  {
+    "part": "jokers",
+    "id": "the-tribe",
+    "file": "The_Tribe.png",
+    "url": "https://balatrowiki.org/images/The_Tribe.png",
+    "status": "exists",
+    "bytes": 1169
+  },
+  {
+    "part": "jokers",
+    "id": "stuntman",
+    "file": "Stuntman.png",
+    "url": "https://balatrowiki.org/images/Stuntman.png",
+    "status": "exists",
+    "bytes": 872
+  },
+  {
+    "part": "jokers",
+    "id": "invisible-joker",
+    "file": "Invisible_Joker.png",
+    "url": "https://balatrowiki.org/images/Invisible_Joker.png",
+    "status": "exists",
+    "bytes": 778
+  },
+  {
+    "part": "jokers",
+    "id": "brainstorm",
+    "file": "Brainstorm.png",
+    "url": "https://balatrowiki.org/images/Brainstorm.png",
+    "status": "exists",
+    "bytes": 4513
+  },
+  {
+    "part": "jokers",
+    "id": "satellite",
+    "file": "Satellite.png",
+    "url": "https://balatrowiki.org/images/Satellite.png",
+    "status": "exists",
+    "bytes": 1728
+  },
+  {
+    "part": "jokers",
+    "id": "shoot-the-moon",
+    "file": "Shoot_the_Moon.png",
+    "url": "https://balatrowiki.org/images/Shoot_the_Moon.png",
+    "status": "exists",
+    "bytes": 1124
+  },
+  {
+    "part": "jokers",
+    "id": "drivers-license",
+    "file": "Driver's_License.png",
+    "url": "https://balatrowiki.org/images/Driver's_License.png",
+    "status": "exists",
+    "bytes": 1397
+  },
+  {
+    "part": "jokers",
+    "id": "cartomancer",
+    "file": "Cartomancer.png",
+    "url": "https://balatrowiki.org/images/Cartomancer.png",
+    "status": "exists",
+    "bytes": 1057
+  },
+  {
+    "part": "jokers",
+    "id": "astronomer",
+    "file": "Astronomer.png",
+    "url": "https://balatrowiki.org/images/Astronomer.png",
+    "status": "exists",
+    "bytes": 1053
+  },
+  {
+    "part": "jokers",
+    "id": "burnt-joker",
+    "file": "Burnt_Joker.png",
+    "url": "https://balatrowiki.org/images/Burnt_Joker.png",
+    "status": "exists",
+    "bytes": 3077
+  },
+  {
+    "part": "jokers",
+    "id": "bootstraps",
+    "file": "Bootstraps.png",
+    "url": "https://balatrowiki.org/images/Bootstraps.png",
+    "status": "exists",
+    "bytes": 3494
+  },
+  {
+    "part": "jokers",
+    "id": "canio",
+    "file": "Canio.png",
+    "url": "https://balatrowiki.org/images/Canio.png",
+    "status": "exists",
+    "bytes": 2057
+  },
+  {
+    "part": "jokers",
+    "id": "triboulet",
+    "file": "Triboulet.png",
+    "url": "https://balatrowiki.org/images/Triboulet.png",
+    "status": "exists",
+    "bytes": 2033
+  },
+  {
+    "part": "jokers",
+    "id": "yorick",
+    "file": "Yorick.png",
+    "url": "https://balatrowiki.org/images/Yorick.png",
+    "status": "exists",
+    "bytes": 1977
+  },
+  {
+    "part": "jokers",
+    "id": "chicot",
+    "file": "Chicot.png",
+    "url": "https://balatrowiki.org/images/Chicot.png",
+    "status": "exists",
+    "bytes": 2091
+  },
+  {
+    "part": "jokers",
+    "id": "perkeo",
+    "file": "Perkeo.png",
+    "url": "https://balatrowiki.org/images/Perkeo.png",
+    "status": "exists",
+    "bytes": 2122
+  },
+  {
+    "part": "tarots",
+    "id": "the-fool",
+    "file": "The_Fool.png",
+    "url": "https://balatrowiki.org/images/The_Fool.png",
+    "status": "exists",
+    "bytes": 859
+  },
+  {
+    "part": "tarots",
+    "id": "the-magician",
+    "file": "The_Magician.png",
+    "url": "https://balatrowiki.org/images/The_Magician.png",
+    "status": "exists",
+    "bytes": 1015
+  },
+  {
+    "part": "tarots",
+    "id": "the-high-priestess",
+    "file": "The_High_Priestess.png",
+    "url": "https://balatrowiki.org/images/The_High_Priestess.png",
+    "status": "exists",
+    "bytes": 844
+  },
+  {
+    "part": "tarots",
+    "id": "the-empress",
+    "file": "The_Empress.png",
+    "url": "https://balatrowiki.org/images/The_Empress.png",
+    "status": "exists",
+    "bytes": 1087
+  },
+  {
+    "part": "tarots",
+    "id": "the-emperor",
+    "file": "The_Emperor.png",
+    "url": "https://balatrowiki.org/images/The_Emperor.png",
+    "status": "exists",
+    "bytes": 1014
+  },
+  {
+    "part": "tarots",
+    "id": "the-hierophant",
+    "file": "The_Hierophant.png",
+    "url": "https://balatrowiki.org/images/The_Hierophant.png",
+    "status": "exists",
+    "bytes": 1120
+  },
+  {
+    "part": "tarots",
+    "id": "the-lovers",
+    "file": "The_Lovers.png",
+    "url": "https://balatrowiki.org/images/The_Lovers.png",
+    "status": "exists",
+    "bytes": 1010
+  },
+  {
+    "part": "tarots",
+    "id": "the-chariot",
+    "file": "The_Chariot.png",
+    "url": "https://balatrowiki.org/images/The_Chariot.png",
+    "status": "exists",
+    "bytes": 978
+  },
+  {
+    "part": "tarots",
+    "id": "justice",
+    "file": "Justice.png",
+    "url": "https://balatrowiki.org/images/Justice.png",
+    "status": "exists",
+    "bytes": 1123
+  },
+  {
+    "part": "tarots",
+    "id": "the-hermit",
+    "file": "The_Hermit.png",
+    "url": "https://balatrowiki.org/images/The_Hermit.png",
+    "status": "exists",
+    "bytes": 932
+  },
+  {
+    "part": "tarots",
+    "id": "the-wheel-of-fortune",
+    "file": "The_Wheel_of_Fortune.png",
+    "url": "https://balatrowiki.org/images/The_Wheel_of_Fortune.png",
+    "status": "exists",
+    "bytes": 917
+  },
+  {
+    "part": "tarots",
+    "id": "strength",
+    "file": "Strength.png",
+    "url": "https://balatrowiki.org/images/Strength.png",
+    "status": "exists",
+    "bytes": 886
+  },
+  {
+    "part": "tarots",
+    "id": "the-hanged-man",
+    "file": "The_Hanged_Man.png",
+    "url": "https://balatrowiki.org/images/The_Hanged_Man.png",
+    "status": "exists",
+    "bytes": 1000
+  },
+  {
+    "part": "tarots",
+    "id": "death",
+    "file": "Death.png",
+    "url": "https://balatrowiki.org/images/Death.png",
+    "status": "exists",
+    "bytes": 1045
+  },
+  {
+    "part": "tarots",
+    "id": "temperance",
+    "file": "Temperance.png",
+    "url": "https://balatrowiki.org/images/Temperance.png",
+    "status": "exists",
+    "bytes": 943
+  },
+  {
+    "part": "tarots",
+    "id": "the-devil",
+    "file": "The_Devil.png",
+    "url": "https://balatrowiki.org/images/The_Devil.png",
+    "status": "exists",
+    "bytes": 915
+  },
+  {
+    "part": "tarots",
+    "id": "the-tower",
+    "file": "The_Tower.png",
+    "url": "https://balatrowiki.org/images/The_Tower.png",
+    "status": "exists",
+    "bytes": 796
+  },
+  {
+    "part": "tarots",
+    "id": "the-star",
+    "file": "The_Star.png",
+    "url": "https://balatrowiki.org/images/The_Star.png",
+    "status": "exists",
+    "bytes": 873
+  },
+  {
+    "part": "tarots",
+    "id": "the-moon",
+    "file": "The_Moon.png",
+    "url": "https://balatrowiki.org/images/The_Moon.png",
+    "status": "exists",
+    "bytes": 837
+  },
+  {
+    "part": "tarots",
+    "id": "the-sun",
+    "file": "The_Sun.png",
+    "url": "https://balatrowiki.org/images/The_Sun.png",
+    "status": "exists",
+    "bytes": 1052
+  },
+  {
+    "part": "tarots",
+    "id": "judgement",
+    "file": "Judgement.png",
+    "url": "https://balatrowiki.org/images/Judgement.png",
+    "status": "exists",
+    "bytes": 951
+  },
+  {
+    "part": "tarots",
+    "id": "the-world",
+    "file": "The_World.png",
+    "url": "https://balatrowiki.org/images/The_World.png",
+    "status": "exists",
+    "bytes": 896
+  },
+  {
+    "part": "planets",
+    "id": "mercury",
+    "file": "Mercury.png",
+    "url": "https://balatrowiki.org/images/Mercury.png",
+    "status": "exists",
+    "bytes": 874
+  },
+  {
+    "part": "planets",
+    "id": "venus",
+    "file": "Venus.png",
+    "url": "https://balatrowiki.org/images/Venus.png",
+    "status": "exists",
+    "bytes": 974
+  },
+  {
+    "part": "planets",
+    "id": "earth",
+    "file": "Earth.png",
+    "url": "https://balatrowiki.org/images/Earth.png",
+    "status": "exists",
+    "bytes": 1277
+  },
+  {
+    "part": "planets",
+    "id": "mars",
+    "file": "Mars.png",
+    "url": "https://balatrowiki.org/images/Mars.png",
+    "status": "exists",
+    "bytes": 870
+  },
+  {
+    "part": "planets",
+    "id": "jupiter",
+    "file": "Jupiter.png",
+    "url": "https://balatrowiki.org/images/Jupiter.png",
+    "status": "exists",
+    "bytes": 1205
+  },
+  {
+    "part": "planets",
+    "id": "saturn",
+    "file": "Saturn.png",
+    "url": "https://balatrowiki.org/images/Saturn.png",
+    "status": "exists",
+    "bytes": 967
+  },
+  {
+    "part": "planets",
+    "id": "uranus",
+    "file": "Uranus.png",
+    "url": "https://balatrowiki.org/images/Uranus.png",
+    "status": "exists",
+    "bytes": 720
+  },
+  {
+    "part": "planets",
+    "id": "neptune",
+    "file": "Neptune.png",
+    "url": "https://balatrowiki.org/images/Neptune.png",
+    "status": "exists",
+    "bytes": 856
+  },
+  {
+    "part": "planets",
+    "id": "pluto",
+    "file": "Pluto.png",
+    "url": "https://balatrowiki.org/images/Pluto.png",
+    "status": "exists",
+    "bytes": 902
+  },
+  {
+    "part": "planets",
+    "id": "planet-x",
+    "file": "Planet_X.png",
+    "url": "https://balatrowiki.org/images/Planet_X.png",
+    "status": "exists",
+    "bytes": 924
+  },
+  {
+    "part": "planets",
+    "id": "ceres",
+    "file": "Ceres.png",
+    "url": "https://balatrowiki.org/images/Ceres.png",
+    "status": "exists",
+    "bytes": 927
+  },
+  {
+    "part": "planets",
+    "id": "eris",
+    "file": "Eris.png",
+    "url": "https://balatrowiki.org/images/Eris.png",
+    "status": "exists",
+    "bytes": 982
+  },
+  {
+    "part": "spectrals",
+    "id": "familiar",
+    "file": "Familiar.png",
+    "url": "https://balatrowiki.org/images/Familiar.png",
+    "status": "exists",
+    "bytes": 17224
+  },
+  {
+    "part": "spectrals",
+    "id": "grim",
+    "file": "Grim.png",
+    "url": "https://balatrowiki.org/images/Grim.png",
+    "status": "exists",
+    "bytes": 16795
+  },
+  {
+    "part": "spectrals",
+    "id": "incantation",
+    "file": "Incantation.png",
+    "url": "https://balatrowiki.org/images/Incantation.png",
+    "status": "exists",
+    "bytes": 18317
+  },
+  {
+    "part": "spectrals",
+    "id": "talisman",
+    "file": "Talisman.png",
+    "url": "https://balatrowiki.org/images/Talisman.png",
+    "status": "exists",
+    "bytes": 19029
+  },
+  {
+    "part": "spectrals",
+    "id": "aura",
+    "file": "Aura.png",
+    "url": "https://balatrowiki.org/images/Aura.png",
+    "status": "exists",
+    "bytes": 16892
+  },
+  {
+    "part": "spectrals",
+    "id": "wraith",
+    "file": "Wraith.png",
+    "url": "https://balatrowiki.org/images/Wraith.png",
+    "status": "exists",
+    "bytes": 17932
+  },
+  {
+    "part": "spectrals",
+    "id": "sigil",
+    "file": "Sigil.png",
+    "url": "https://balatrowiki.org/images/Sigil.png",
+    "status": "exists",
+    "bytes": 17150
+  },
+  {
+    "part": "spectrals",
+    "id": "ouija",
+    "file": "Ouija.png",
+    "url": "https://balatrowiki.org/images/Ouija.png",
+    "status": "exists",
+    "bytes": 15825
+  },
+  {
+    "part": "spectrals",
+    "id": "ectoplasm",
+    "file": "Ectoplasm.png",
+    "url": "https://balatrowiki.org/images/Ectoplasm.png",
+    "status": "exists",
+    "bytes": 14897
+  },
+  {
+    "part": "spectrals",
+    "id": "immolate",
+    "file": "Immolate.png",
+    "url": "https://balatrowiki.org/images/Immolate.png",
+    "status": "exists",
+    "bytes": 15563
+  },
+  {
+    "part": "spectrals",
+    "id": "ankh",
+    "file": "Ankh.png",
+    "url": "https://balatrowiki.org/images/Ankh.png",
+    "status": "exists",
+    "bytes": 16923
+  },
+  {
+    "part": "spectrals",
+    "id": "deja-vu",
+    "file": "Deja_Vu.png",
+    "url": "https://balatrowiki.org/images/Deja_Vu.png",
+    "status": "exists",
+    "bytes": 16876
+  },
+  {
+    "part": "spectrals",
+    "id": "hex",
+    "file": "Hex.png",
+    "url": "https://balatrowiki.org/images/Hex.png",
+    "status": "exists",
+    "bytes": 17472
+  },
+  {
+    "part": "spectrals",
+    "id": "trance",
+    "file": "Trance.png",
+    "url": "https://balatrowiki.org/images/Trance.png",
+    "status": "exists",
+    "bytes": 17598
+  },
+  {
+    "part": "spectrals",
+    "id": "medium",
+    "file": "Medium.png",
+    "url": "https://balatrowiki.org/images/Medium.png",
+    "status": "exists",
+    "bytes": 15748
+  },
+  {
+    "part": "spectrals",
+    "id": "cryptid",
+    "file": "Cryptid.png",
+    "url": "https://balatrowiki.org/images/Cryptid.png",
+    "status": "exists",
+    "bytes": 16483
+  },
+  {
+    "part": "spectrals",
+    "id": "the-soul",
+    "file": "The_Soul.png",
+    "url": "https://balatrowiki.org/images/The_Soul.png",
+    "status": "exists",
+    "bytes": 14930
+  },
+  {
+    "part": "spectrals",
+    "id": "black-hole",
+    "file": "Black_Hole.png",
+    "url": "https://balatrowiki.org/images/Black_Hole.png",
+    "status": "exists",
+    "bytes": 18503
+  },
+  {
+    "part": "vouchers",
+    "id": "overstock",
+    "file": "Overstock.png",
+    "url": "https://balatrowiki.org/images/Overstock.png",
+    "status": "exists",
+    "bytes": 16437
+  },
+  {
+    "part": "vouchers",
+    "id": "clearance-sale",
+    "file": "Clearance_Sale.png",
+    "url": "https://balatrowiki.org/images/Clearance_Sale.png",
+    "status": "exists",
+    "bytes": 12763
+  },
+  {
+    "part": "vouchers",
+    "id": "hone",
+    "file": "Hone.png",
+    "url": "https://balatrowiki.org/images/Hone.png",
+    "status": "exists",
+    "bytes": 12814
+  },
+  {
+    "part": "vouchers",
+    "id": "reroll-surplus",
+    "file": "Reroll_Surplus.png",
+    "url": "https://balatrowiki.org/images/Reroll_Surplus.png",
+    "status": "exists",
+    "bytes": 16074
+  },
+  {
+    "part": "vouchers",
+    "id": "crystal-ball",
+    "file": "Crystal_Ball.png",
+    "url": "https://balatrowiki.org/images/Crystal_Ball.png",
+    "status": "exists",
+    "bytes": 15646
+  },
+  {
+    "part": "vouchers",
+    "id": "telescope",
+    "file": "Telescope.png",
+    "url": "https://balatrowiki.org/images/Telescope.png",
+    "status": "exists",
+    "bytes": 15284
+  },
+  {
+    "part": "vouchers",
+    "id": "grabber",
+    "file": "Grabber.png",
+    "url": "https://balatrowiki.org/images/Grabber.png",
+    "status": "exists",
+    "bytes": 16627
+  },
+  {
+    "part": "vouchers",
+    "id": "wasteful",
+    "file": "Wasteful.png",
+    "url": "https://balatrowiki.org/images/Wasteful.png",
+    "status": "exists",
+    "bytes": 16422
+  },
+  {
+    "part": "vouchers",
+    "id": "tarot-merchant",
+    "file": "Tarot_Merchant.png",
+    "url": "https://balatrowiki.org/images/Tarot_Merchant.png",
+    "status": "exists",
+    "bytes": 17463
+  },
+  {
+    "part": "vouchers",
+    "id": "planet-merchant",
+    "file": "Planet_Merchant.png",
+    "url": "https://balatrowiki.org/images/Planet_Merchant.png",
+    "status": "exists",
+    "bytes": 12957
+  },
+  {
+    "part": "vouchers",
+    "id": "seed-money",
+    "file": "Seed_Money.png",
+    "url": "https://balatrowiki.org/images/Seed_Money.png",
+    "status": "exists",
+    "bytes": 16471
+  },
+  {
+    "part": "vouchers",
+    "id": "blank",
+    "file": "Blank.png",
+    "url": "https://balatrowiki.org/images/Blank.png",
+    "status": "exists",
+    "bytes": 8053
+  },
+  {
+    "part": "vouchers",
+    "id": "magic-trick",
+    "file": "Magic_Trick.png",
+    "url": "https://balatrowiki.org/images/Magic_Trick.png",
+    "status": "exists",
+    "bytes": 14004
+  },
+  {
+    "part": "vouchers",
+    "id": "hieroglyph",
+    "file": "Hieroglyph.png",
+    "url": "https://balatrowiki.org/images/Hieroglyph.png",
+    "status": "exists",
+    "bytes": 16521
+  },
+  {
+    "part": "vouchers",
+    "id": "directors-cut",
+    "file": "Director's_Cut.png",
+    "url": "https://balatrowiki.org/images/Director's_Cut.png",
+    "status": "exists",
+    "bytes": 15992
+  },
+  {
+    "part": "vouchers",
+    "id": "paint-brush",
+    "file": "Paint_Brush.png",
+    "url": "https://balatrowiki.org/images/Paint_Brush.png",
+    "status": "exists",
+    "bytes": 14472
+  },
+  {
+    "part": "vouchers",
+    "id": "overstock-plus",
+    "file": "Overstock_Plus.png",
+    "url": "https://balatrowiki.org/images/Overstock_Plus.png",
+    "status": "exists",
+    "bytes": 19246
+  },
+  {
+    "part": "vouchers",
+    "id": "liquidation",
+    "file": "Liquidation.png",
+    "url": "https://balatrowiki.org/images/Liquidation.png",
+    "status": "exists",
+    "bytes": 15652
+  },
+  {
+    "part": "vouchers",
+    "id": "glow-up",
+    "file": "Glow_Up.png",
+    "url": "https://balatrowiki.org/images/Glow_Up.png",
+    "status": "exists",
+    "bytes": 17554
+  },
+  {
+    "part": "vouchers",
+    "id": "reroll-glut",
+    "file": "Reroll_Glut.png",
+    "url": "https://balatrowiki.org/images/Reroll_Glut.png",
+    "status": "exists",
+    "bytes": 21228
+  },
+  {
+    "part": "vouchers",
+    "id": "omen-globe",
+    "file": "Omen_Globe.png",
+    "url": "https://balatrowiki.org/images/Omen_Globe.png",
+    "status": "exists",
+    "bytes": 18480
+  },
+  {
+    "part": "vouchers",
+    "id": "observatory",
+    "file": "Observatory.png",
+    "url": "https://balatrowiki.org/images/Observatory.png",
+    "status": "exists",
+    "bytes": 15585
+  },
+  {
+    "part": "vouchers",
+    "id": "nacho-tong",
+    "file": "Nacho_Tong.png",
+    "url": "https://balatrowiki.org/images/Nacho_Tong.png",
+    "status": "exists",
+    "bytes": 19499
+  },
+  {
+    "part": "vouchers",
+    "id": "recyclomancy",
+    "file": "Recyclomancy.png",
+    "url": "https://balatrowiki.org/images/Recyclomancy.png",
+    "status": "exists",
+    "bytes": 18401
+  },
+  {
+    "part": "vouchers",
+    "id": "money-tree",
+    "file": "Money_Tree.png",
+    "url": "https://balatrowiki.org/images/Money_Tree.png",
+    "status": "exists",
+    "bytes": 19561
+  },
+  {
+    "part": "vouchers",
+    "id": "antimatter",
+    "file": "Antimatter.png",
+    "url": "https://balatrowiki.org/images/Antimatter.png",
+    "status": "exists",
+    "bytes": 11565
+  },
+  {
+    "part": "vouchers",
+    "id": "tarot-tycoon",
+    "file": "Tarot_Tycoon.png",
+    "url": "https://balatrowiki.org/images/Tarot_Tycoon.png",
+    "status": "exists",
+    "bytes": 19196
+  },
+  {
+    "part": "vouchers",
+    "id": "planet-tycoon",
+    "file": "Planet_Tycoon.png",
+    "url": "https://balatrowiki.org/images/Planet_Tycoon.png",
+    "status": "exists",
+    "bytes": 14908
+  },
+  {
+    "part": "vouchers",
+    "id": "illusion",
+    "file": "Illusion.png",
+    "url": "https://balatrowiki.org/images/Illusion.png",
+    "status": "exists",
+    "bytes": 17485
+  },
+  {
+    "part": "vouchers",
+    "id": "petroglyph",
+    "file": "Petroglyph.png",
+    "url": "https://balatrowiki.org/images/Petroglyph.png",
+    "status": "exists",
+    "bytes": 20937
+  },
+  {
+    "part": "vouchers",
+    "id": "retcon",
+    "file": "Retcon.png",
+    "url": "https://balatrowiki.org/images/Retcon.png",
+    "status": "exists",
+    "bytes": 19210
+  },
+  {
+    "part": "vouchers",
+    "id": "palette",
+    "file": "Palette.png",
+    "url": "https://balatrowiki.org/images/Palette.png",
+    "status": "exists",
+    "bytes": 17307
+  },
+  {
+    "part": "decks",
+    "id": "red",
+    "file": "Red_Deck.png",
+    "url": "https://balatrowiki.org/images/Red_Deck.png",
+    "status": "exists",
+    "bytes": 1061
+  },
+  {
+    "part": "decks",
+    "id": "blue",
+    "file": "Blue_Deck.png",
+    "url": "https://balatrowiki.org/images/Blue_Deck.png",
+    "status": "exists",
+    "bytes": 1061
+  },
+  {
+    "part": "decks",
+    "id": "yellow",
+    "file": "Yellow_Deck.png",
+    "url": "https://balatrowiki.org/images/Yellow_Deck.png",
+    "status": "exists",
+    "bytes": 1061
+  },
+  {
+    "part": "decks",
+    "id": "green",
+    "file": "Green_Deck.png",
+    "url": "https://balatrowiki.org/images/Green_Deck.png",
+    "status": "exists",
+    "bytes": 1061
+  },
+  {
+    "part": "decks",
+    "id": "black",
+    "file": "Black_Deck.png",
+    "url": "https://balatrowiki.org/images/Black_Deck.png",
+    "status": "exists",
+    "bytes": 1061
+  },
+  {
+    "part": "decks",
+    "id": "magic",
+    "file": "Magic_Deck.png",
+    "url": "https://balatrowiki.org/images/Magic_Deck.png",
+    "status": "exists",
+    "bytes": 3184
+  },
+  {
+    "part": "decks",
+    "id": "nebula",
+    "file": "Nebula_Deck.png",
+    "url": "https://balatrowiki.org/images/Nebula_Deck.png",
+    "status": "exists",
+    "bytes": 1712
+  },
+  {
+    "part": "decks",
+    "id": "ghost",
+    "file": "Ghost_Deck.png",
+    "url": "https://balatrowiki.org/images/Ghost_Deck.png",
+    "status": "exists",
+    "bytes": 1649
+  },
+  {
+    "part": "decks",
+    "id": "abandoned",
+    "file": "Abandoned_Deck.png",
+    "url": "https://balatrowiki.org/images/Abandoned_Deck.png",
+    "status": "exists",
+    "bytes": 2391
+  },
+  {
+    "part": "decks",
+    "id": "checkered",
+    "file": "Checkered_Deck.png",
+    "url": "https://balatrowiki.org/images/Checkered_Deck.png",
+    "status": "exists",
+    "bytes": 675
+  },
+  {
+    "part": "decks",
+    "id": "zodiac",
+    "file": "Zodiac_Deck.png",
+    "url": "https://balatrowiki.org/images/Zodiac_Deck.png",
+    "status": "exists",
+    "bytes": 1280
+  },
+  {
+    "part": "decks",
+    "id": "painted",
+    "file": "Painted_Deck.png",
+    "url": "https://balatrowiki.org/images/Painted_Deck.png",
+    "status": "exists",
+    "bytes": 1789
+  },
+  {
+    "part": "decks",
+    "id": "anaglyph",
+    "file": "Anaglyph_Deck.png",
+    "url": "https://balatrowiki.org/images/Anaglyph_Deck.png",
+    "status": "exists",
+    "bytes": 740
+  },
+  {
+    "part": "decks",
+    "id": "plasma",
+    "file": "Plasma_Deck.png",
+    "url": "https://balatrowiki.org/images/Plasma_Deck.png",
+    "status": "exists",
+    "bytes": 4667
+  },
+  {
+    "part": "decks",
+    "id": "erratic",
+    "file": "Erratic_Deck.png",
+    "url": "https://balatrowiki.org/images/Erratic_Deck.png",
+    "status": "exists",
+    "bytes": 941
+  },
+  {
+    "part": "tags",
+    "id": "rare",
+    "file": "Rare_Tag.png",
+    "url": "https://balatrowiki.org/images/Rare_Tag.png",
+    "status": "exists",
+    "bytes": 894
+  },
+  {
+    "part": "tags",
+    "id": "negative",
+    "file": "Negative_Tag.png",
+    "url": "https://balatrowiki.org/images/Negative_Tag.png",
+    "status": "exists",
+    "bytes": 1299
+  },
+  {
+    "part": "tags",
+    "id": "foil",
+    "file": "Foil_Tag.png",
+    "url": "https://balatrowiki.org/images/Foil_Tag.png",
+    "status": "exists",
+    "bytes": 1116
+  },
+  {
+    "part": "tags",
+    "id": "holographic",
+    "file": "Holographic_Tag.png",
+    "url": "https://balatrowiki.org/images/Holographic_Tag.png",
+    "status": "exists",
+    "bytes": 1184
+  },
+  {
+    "part": "tags",
+    "id": "polychrome",
+    "file": "Polychrome_Tag.png",
+    "url": "https://balatrowiki.org/images/Polychrome_Tag.png",
+    "status": "exists",
+    "bytes": 1196
+  },
+  {
+    "part": "jokers",
+    "id": "seance",
+    "file": "Séance.png",
+    "url": "https://balatrowiki.org/images/S%C3%A9ance.png",
+    "status": "ok",
+    "bytes": 4676
+  },
+  {
+    "part": "tags",
+    "id": "voucher",
+    "file": "Voucher_Tag.png",
+    "url": "https://balatrowiki.org/images/Voucher_Tag.png",
+    "status": "ok",
+    "bytes": 441
+  },
+  {
+    "part": "tags",
+    "id": "investment",
+    "file": "Investment_Tag.png",
+    "url": "https://balatrowiki.org/images/Investment_Tag.png",
+    "status": "ok",
+    "bytes": 291
+  },
+  {
+    "part": "tags",
+    "id": "standard",
+    "file": "Standard_Tag.png",
+    "url": "https://balatrowiki.org/images/Standard_Tag.png",
+    "status": "ok",
+    "bytes": 306
+  },
+  {
+    "part": "tags",
+    "id": "meteor",
+    "file": "Meteor_Tag.png",
+    "url": "https://balatrowiki.org/images/Meteor_Tag.png",
+    "status": "ok",
+    "bytes": 317
+  },
+  {
+    "part": "tags",
+    "id": "boss",
+    "file": "Boss_Tag.png",
+    "url": "https://balatrowiki.org/images/Boss_Tag.png",
+    "status": "ok",
+    "bytes": 321
+  },
+  {
+    "part": "tags",
+    "id": "charm",
+    "file": "Charm_Tag.png",
+    "url": "https://balatrowiki.org/images/Charm_Tag.png",
+    "status": "ok",
+    "bytes": 309
+  },
+  {
+    "part": "tags",
+    "id": "uncommon",
+    "file": "Uncommon_Tag.png",
+    "url": "https://balatrowiki.org/images/Uncommon_Tag.png",
+    "status": "ok",
+    "bytes": 307
+  },
+  {
+    "part": "tags",
+    "id": "garbage",
+    "file": "Garbage_Tag.png",
+    "url": "https://balatrowiki.org/images/Garbage_Tag.png",
+    "status": "ok",
+    "bytes": 313
+  },
+  {
+    "part": "tags",
+    "id": "handy",
+    "file": "Handy_Tag.png",
+    "url": "https://balatrowiki.org/images/Handy_Tag.png",
+    "status": "ok",
+    "bytes": 312
+  },
+  {
+    "part": "tags",
+    "id": "ethereal",
+    "file": "Ethereal_Tag.png",
+    "url": "https://balatrowiki.org/images/Ethereal_Tag.png",
+    "status": "ok",
+    "bytes": 339
+  },
+  {
+    "part": "tags",
+    "id": "d6",
+    "file": "D6_Tag.png",
+    "url": "https://balatrowiki.org/images/D6_Tag.png",
+    "status": "ok",
+    "bytes": 275
+  },
+  {
+    "part": "tags",
+    "id": "double",
+    "file": "Double_Tag.png",
+    "url": "https://balatrowiki.org/images/Double_Tag.png",
+    "status": "ok",
+    "bytes": 287
+  },
+  {
+    "part": "tags",
+    "id": "coupon",
+    "file": "Coupon_Tag.png",
+    "url": "https://balatrowiki.org/images/Coupon_Tag.png",
+    "status": "ok",
+    "bytes": 267
+  },
+  {
+    "part": "tags",
+    "id": "speed",
+    "file": "Speed_Tag.png",
+    "url": "https://balatrowiki.org/images/Speed_Tag.png",
+    "status": "ok",
+    "bytes": 309
+  },
+  {
+    "part": "tags",
+    "id": "top-up",
+    "file": "Top-up_Tag.png",
+    "url": "https://balatrowiki.org/images/Top-up_Tag.png",
+    "status": "ok",
+    "bytes": 294
+  },
+  {
+    "part": "tags",
+    "id": "orbital",
+    "file": "Orbital_Tag.png",
+    "url": "https://balatrowiki.org/images/Orbital_Tag.png",
+    "status": "ok",
+    "bytes": 323
+  },
+  {
+    "part": "tags",
+    "id": "economy",
+    "file": "Economy_Tag.png",
+    "url": "https://balatrowiki.org/images/Economy_Tag.png",
+    "status": "ok",
+    "bytes": 310
+  },
+  {
+    "part": "bosses",
+    "id": "the-ox",
+    "file": "The_Ox.png",
+    "url": "https://balatrowiki.org/images/The_Ox.png",
+    "status": "ok",
+    "bytes": 291
+  },
+  {
+    "part": "bosses",
+    "id": "the-hook",
+    "file": "The_Hook.png",
+    "url": "https://balatrowiki.org/images/The_Hook.png",
+    "status": "ok",
+    "bytes": 272
+  },
+  {
+    "part": "tags",
+    "id": "buffoon",
+    "file": "Buffoon_Tag.png",
+    "url": "https://balatrowiki.org/images/Buffoon_Tag.png",
+    "status": "ok",
+    "bytes": 322
+  },
+  {
+    "part": "tags",
+    "id": "juggle",
+    "file": "Juggle_Tag.png",
+    "url": "https://balatrowiki.org/images/Juggle_Tag.png",
+    "status": "ok",
+    "bytes": 306
+  },
+  {
+    "part": "bosses",
+    "id": "the-house",
+    "file": "The_House.png",
+    "url": "https://balatrowiki.org/images/The_House.png",
+    "status": "ok",
+    "bytes": 282
+  },
+  {
+    "part": "bosses",
+    "id": "the-wall",
+    "file": "The_Wall.png",
+    "url": "https://balatrowiki.org/images/The_Wall.png",
+    "status": "ok",
+    "bytes": 280
+  },
+  {
+    "part": "bosses",
+    "id": "the-wheel",
+    "file": "The_Wheel.png",
+    "url": "https://balatrowiki.org/images/The_Wheel.png",
+    "status": "ok",
+    "bytes": 306
+  },
+  {
+    "part": "bosses",
+    "id": "the-fish",
+    "file": "The_Fish.png",
+    "url": "https://balatrowiki.org/images/The_Fish.png",
+    "status": "ok",
+    "bytes": 276
+  },
+  {
+    "part": "bosses",
+    "id": "the-club",
+    "file": "The_Club.png",
+    "url": "https://balatrowiki.org/images/The_Club.png",
+    "status": "ok",
+    "bytes": 280
+  },
+  {
+    "part": "bosses",
+    "id": "the-psychic",
+    "file": "The_Psychic.png",
+    "url": "https://balatrowiki.org/images/The_Psychic.png",
+    "status": "ok",
+    "bytes": 283
+  },
+  {
+    "part": "bosses",
+    "id": "the-arm",
+    "file": "The_Arm.png",
+    "url": "https://balatrowiki.org/images/The_Arm.png",
+    "status": "ok",
+    "bytes": 274
+  },
+  {
+    "part": "bosses",
+    "id": "the-goad",
+    "file": "The_Goad.png",
+    "url": "https://balatrowiki.org/images/The_Goad.png",
+    "status": "ok",
+    "bytes": 280
+  },
+  {
+    "part": "bosses",
+    "id": "the-water",
+    "file": "The_Water.png",
+    "url": "https://balatrowiki.org/images/The_Water.png",
+    "status": "ok",
+    "bytes": 299
+  },
+  {
+    "part": "bosses",
+    "id": "the-manacle",
+    "file": "The_Manacle.png",
+    "url": "https://balatrowiki.org/images/The_Manacle.png",
+    "status": "ok",
+    "bytes": 269
+  },
+  {
+    "part": "bosses",
+    "id": "the-window",
+    "file": "The_Window.png",
+    "url": "https://balatrowiki.org/images/The_Window.png",
+    "status": "ok",
+    "bytes": 293
+  },
+  {
+    "part": "bosses",
+    "id": "the-eye",
+    "file": "The_Eye.png",
+    "url": "https://balatrowiki.org/images/The_Eye.png",
+    "status": "ok",
+    "bytes": 275
+  },
+  {
+    "part": "bosses",
+    "id": "the-mouth",
+    "file": "The_Mouth.png",
+    "url": "https://balatrowiki.org/images/The_Mouth.png",
+    "status": "ok",
+    "bytes": 285
+  },
+  {
+    "part": "bosses",
+    "id": "the-pillar",
+    "file": "The_Pillar.png",
+    "url": "https://balatrowiki.org/images/The_Pillar.png",
+    "status": "ok",
+    "bytes": 281
+  },
+  {
+    "part": "bosses",
+    "id": "the-head",
+    "file": "The_Head.png",
+    "url": "https://balatrowiki.org/images/The_Head.png",
+    "status": "ok",
+    "bytes": 284
+  },
+  {
+    "part": "bosses",
+    "id": "the-plant",
+    "file": "The_Plant.png",
+    "url": "https://balatrowiki.org/images/The_Plant.png",
+    "status": "ok",
+    "bytes": 292
+  },
+  {
+    "part": "bosses",
+    "id": "the-needle",
+    "file": "The_Needle.png",
+    "url": "https://balatrowiki.org/images/The_Needle.png",
+    "status": "ok",
+    "bytes": 292
+  },
+  {
+    "part": "bosses",
+    "id": "the-serpent",
+    "file": "The_Serpent.png",
+    "url": "https://balatrowiki.org/images/The_Serpent.png",
+    "status": "ok",
+    "bytes": 287
+  },
+  {
+    "part": "bosses",
+    "id": "the-tooth",
+    "file": "The_Tooth.png",
+    "url": "https://balatrowiki.org/images/The_Tooth.png",
+    "status": "ok",
+    "bytes": 299
+  },
+  {
+    "part": "bosses",
+    "id": "the-mark",
+    "file": "The_Mark.png",
+    "url": "https://balatrowiki.org/images/The_Mark.png",
+    "status": "ok",
+    "bytes": 299
+  },
+  {
+    "part": "bosses",
+    "id": "the-flint",
+    "file": "The_Flint.png",
+    "url": "https://balatrowiki.org/images/The_Flint.png",
+    "status": "ok",
+    "bytes": 279
+  }
+]

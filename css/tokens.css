@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Pixelify+Sans:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+:root{
+  --page:#151821;
+  --page-2:#10131a;
+  --ink:#0c0e13;
+  --gold:#d9b45a;
+  --gold-dim:#a07c2c;
+  --bone:#efe4c8;
+  --bone-dim:#c9bfa6;
+  --muted:#8f866f;
+  --chips:#3aa0f0;
+  --mult:#ff5d55;
+  --money:#ffb020;
+  --common:#4a86c8;
+  --uncommon:#3fae6a;
+  --rare:#c0453a;
+  --legendary:#c99b3f;
+  --tarot:#8e6bd6;
+  --planet:#29a9b8;
+  --spectral:#4a7bd5;
+  --danger:#e0463a;
+  --action:#f5821f;
+  --pixel:'Silkscreen', ui-monospace, monospace;
+  --pixel-body:'Pixelify Sans', 'Silkscreen', ui-monospace, monospace;
+  --body:'Pixelify Sans', 'Silkscreen', ui-monospace, monospace;
+  --serif:'Spectral', Georgia, serif;
+  --edge:#000;
+  --hard:4px 4px 0 #000;
+  --hard-sm:2px 2px 0 #000;
+  --hard-lg:8px 8px 0 #000;
+  --scanline:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 4px);
+  --tint:58,120,92;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  min-height:100%;
+  font-family:var(--body);
+  font-size:15px;
+  letter-spacing:.01em;
+  color:var(--bone);
+  background:#070f0c;
+  -webkit-font-smoothing:none;
+  text-rendering:auto;
+}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+::selection{background:rgba(217,180,90,.3);color:#fff}
+
+.index-list::-webkit-scrollbar,
+.search-results::-webkit-scrollbar,
+.gloss-grid::-webkit-scrollbar{width:6px}
+.index-list::-webkit-scrollbar-thumb,
+.search-results::-webkit-scrollbar-thumb,
+.gloss-grid::-webkit-scrollbar-thumb{background:rgba(217,180,90,.25);border-radius:3px}
