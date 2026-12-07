@@ -850,3 +850,13 @@
 
 /* 1280x720 fit: a taller wall header and tighter grid gutter keep all four rows clear of the folio */
 @media (min-width:761px){.wall{gap:5px}}
+
+/* ===== restored page margins (authoritative: loads after book.css) ===== */
+.pg-inner,
+.pg-inner.build-page{
+  padding:clamp(20px,2.6vw,32px) clamp(18px,3vw,36px) clamp(16px,2.2vw,24px);
+}
+@media (max-width:760px){
+  .pg-inner,
+  .pg-inner.build-page{padding:18px 16px 24px}
+}

@@ -4,11 +4,11 @@
   var R = Codex.Render;
   var B = {};
 
-  var current = { view: "cover" };
+  var current = { view: "closed" };
   var target = null;
   var pending = null;
   var busy = false;
-  var leftPage, rightPage, leaf, leafFront, leafBack, pageLabel, prevBtn, filterDock;
+  var leftPage, rightPage, leaf, leafFront, leafBack, pageLabel, prevBtn, filterDock, bookEl, closedCover;
 
   var MAIN = ["jokers", "tarots", "planets", "spectrals"];
   var REF = (window.CODEX && window.CODEX.reference) || [];
@@ -23,7 +23,8 @@
   }
 
   function orderOf(s) {
-    if (!s || s.view === "cover") return [0, 0];
+    if (!s || s.view === "closed") return [0, 0];
+    if (s.view === "cover") return [0, 1];
     if (s.view === "part" || s.view === "entry") {
       var p = partOf(s);
       var group = MAIN.indexOf(p ? p.id : "jokers");
@@ -52,7 +53,8 @@
 
 
   function nextState(s) {
-    if (!s || s.view === "cover") return { view: "part", partId: "jokers", page: 0 };
+    if (!s || s.view === "closed") return { view: "cover" };
+    if (s.view === "cover") return { view: "part", partId: "jokers", page: 0 };
     if (s.view === "glossary") return { view: "cover" };
     if (s.view === "term") return { view: "glossary" };
     if (s.view === "reference") return { view: "glossary" };
@@ -80,7 +82,8 @@
   }
 
   function prevState(s) {
-    if (!s || s.view === "cover") return { view: "cover" };
+    if (!s || s.view === "closed") return { view: "closed" };
+    if (s.view === "cover") return { view: "closed" };
     if (s.view === "glossary") return { view: "reference" };
     if (s.view === "term") return { view: "glossary" };
     if (s.view === "reference") return { view: "part", partId: "spectrals", page: Math.max(0, R.pages(R.partMap.spectrals) - 1) };
@@ -118,7 +121,7 @@
   function apply(state, s) {
     document.documentElement.style.setProperty("--tint", s.tint || "58,120,92");
     if (pageLabel) pageLabel.textContent = s.label || "";
-    if (prevBtn) prevBtn.disabled = !state || state.view === "cover";
+    if (prevBtn) prevBtn.disabled = !state || state.view === "closed";
     if (filterDock) {
       filterDock.innerHTML = s.toolbar || "";
       filterDock.hidden = !s.toolbar;
@@ -134,6 +137,15 @@
     leaf.className = "leaf";
     leafFront.innerHTML = "";
     leafBack.innerHTML = "";
+    if (bookEl) {
+      bookEl.classList.toggle("is-closed", !!state && state.view === "closed");
+      bookEl.classList.remove("is-opening");
+    }
+    if (closedCover) {
+      closedCover.classList.remove("turning");
+      closedCover.style.transition = "";
+      closedCover.style.transform = "";
+    }
     current = state;
     target = state;
     pending = null;
@@ -161,12 +173,72 @@
     }
   }
 
+  function openBook(state) {
+    if (isMobile() || reduced()) { paint(state); return; }
+    var s = R.spread(state);
+    busy = true;
+    target = state;
+    leftPage.innerHTML = s.left;
+    rightPage.innerHTML = s.right;
+    if (bookEl) {
+      bookEl.classList.remove("is-closed");
+      bookEl.classList.add("is-opening");
+    }
+    closedCover.classList.remove("turning");
+    closedCover.style.transition = "none";
+    closedCover.style.transform = "rotateY(0deg)";
+    void closedCover.offsetWidth;
+    closedCover.style.transition = "";
+    closedCover.style.transform = "";
+    requestAnimationFrame(function () { closedCover.classList.add("turning"); });
+
+    var settled = false;
+    var done = function (e) {
+      if (settled) return;
+      if (e && e.propertyName && e.propertyName !== "transform") return;
+      settled = true;
+      closedCover.removeEventListener("transitionend", done);
+      closedCover.classList.remove("turning");
+      if (bookEl) bookEl.classList.remove("is-opening");
+      finishFlip(state, s);
+    };
+    closedCover.addEventListener("transitionend", done);
+    setTimeout(done, 780);
+  }
+
+  function closeBook(state) {
+    if (isMobile() || reduced()) { paint(state); return; }
+    busy = true;
+    target = state;
+    if (bookEl) bookEl.classList.add("is-opening");
+    closedCover.classList.add("turning");
+    closedCover.style.transition = "none";
+    void closedCover.offsetWidth;
+    closedCover.style.transition = "";
+    requestAnimationFrame(function () { closedCover.classList.remove("turning"); });
+
+    var settled = false;
+    var done = function (e) {
+      if (settled) return;
+      if (e && e.propertyName && e.propertyName !== "transform") return;
+      settled = true;
+      closedCover.removeEventListener("transitionend", done);
+      var queued = pending;
+      paint(state);
+      if (queued) setTimeout(function () { flipTo(queued); }, 0);
+    };
+    closedCover.addEventListener("transitionend", done);
+    setTimeout(done, 680);
+  }
+
   function flipTo(state) {
     if (!state) return;
     if (state.view !== "entry" && Codex.Overlay && Codex.Overlay.isOpen && Codex.Overlay.isOpen()) {
       Codex.Overlay.close({ restore: false });
     }
     if (busy) { pending = state; target = state; return; }
+    if (current.view === "closed" && state.view !== "closed") { openBook(state); return; }
+    if (current.view !== "closed" && state.view === "closed") { closeBook(state); return; }
     if (samePage(current, state) || JSON.stringify(current) === JSON.stringify(state) || isMobile() || reduced() || current.view === state.view && state.view === "cover") {
       paint(state);
       return;
@@ -221,11 +293,16 @@
     pageLabel = document.getElementById("pageLabel");
     prevBtn = document.getElementById("prevBtn");
     filterDock = document.getElementById("filterDock");
+    bookEl = document.getElementById("book");
+    closedCover = document.getElementById("closedCover");
 
     prevBtn.addEventListener("click", goPrev);
     document.getElementById("nextBtn").addEventListener("click", goNext);
-    document.getElementById("corner").addEventListener("click", goNext);
-    document.getElementById("cornerPrev").addEventListener("click", goPrev);
+    if (closedCover) {
+      closedCover.addEventListener("click", function () {
+        if (current.view === "closed" && Codex.Router) Codex.Router.go({ view: "cover" });
+      });
+    }
 
     document.addEventListener("keydown", function (e) {
       if (Codex.Overlay && Codex.Overlay.isOpen && Codex.Overlay.isOpen()) return;

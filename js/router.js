@@ -34,7 +34,8 @@
     var h = parts.path;
     var filters = parseFilters(parts.query);
     function withFilters(s) { if (hasFilters(filters)) s.filters = filters; return s; }
-    if (!h) return { view: "cover" };
+    if (!h) return { view: "closed" };
+    if (h === "cover") return { view: "cover" };
     var seg = h.split("/").map(function (s) { try { return decodeURIComponent(s); } catch (e) { return s; } });
     if (seg[0] === "glossary") return seg[1] ? { view: "term", id: seg[1] } : { view: "glossary" };
     if (seg[0] === "reference") return { view: "reference" };
@@ -71,7 +72,8 @@
 
   function routeFor(s) {
     if (!s) return "#/";
-    if (s.view === "cover") return "#/";
+    if (s.view === "closed") return "#/";
+    if (s.view === "cover") return "#/cover";
     if (s.view === "glossary") return "#/glossary";
     if (s.view === "term") return "#/glossary/" + encodeURIComponent(s.id);
     if (s.view === "reference") return "#/reference";

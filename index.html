@@ -7,15 +7,14 @@
 <meta name="description" content="Cartomancy: a field guide to every Joker, Tarot, Planet, Spectral, voucher, deck, boss and term in Balatro.">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 21'%3E%3Crect width='16' height='21' rx='2' fill='%23f7efd8'/%3E%3Cpath d='M8 4l3 4-3 5-3-5z' fill='%23c0453a'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/tokens.css?v=9">
-<link rel="stylesheet" href="css/book.css?v=16">
-<link rel="stylesheet" href="css/cards.css?v=17">
+<link rel="stylesheet" href="css/tokens.css?v=10">
+<link rel="stylesheet" href="css/book.css?v=18">
+<link rel="stylesheet" href="css/cards.css?v=18">
 <script src="js/crt.js?v=2"></script>
 </head>
 <body>
 <div class="stage">
   <header class="topbar">
-    <a class="brand" href="#/">CARTOMANCY <span>CODEX</span></a>
     <div class="filter-dock" id="filterDock" aria-label="Catalogue filters" hidden></div>
     <div class="topbar-tools">
       <div class="crt-ctl" id="crtCtl">
@@ -47,7 +46,7 @@
         </div>
         <div class="book-wrap">
           <div class="ribbon" aria-hidden="true"></div>
-          <div class="book" id="book">
+          <div class="book is-closed" id="book">
             <div class="pg pg-left" id="leftPage" tabindex="-1"></div>
             <div class="pg pg-right" id="rightPage" tabindex="-1"></div>
             <div class="spine" aria-hidden="true"></div>
@@ -55,12 +54,20 @@
               <div class="face front" id="leafFront"></div>
               <div class="face back" id="leafBack"></div>
             </div>
-            <button class="corner corner-prev" id="cornerPrev" type="button" aria-label="Turn back a page" title="Previous page"></button>
-            <button class="corner" id="corner" type="button" aria-label="Turn the page" title="Next page"></button>
+            <button class="closed-cover" id="closedCover" type="button" aria-label="Open the Cartomancy Codex">
+              <span class="cc-spine" aria-hidden="true"></span>
+              <span class="cc-edges" aria-hidden="true"></span>
+              <span class="cc-inner">
+                <span class="cc-eyebrow">A Balatro Codex</span>
+                <span class="cc-tiles" aria-hidden="true"><span class="cc-tile">C</span><span class="cc-tile">O</span><span class="cc-tile">D</span><span class="cc-tile">E</span><span class="cc-tile">X</span></span>
+                <span class="cc-title">CARTOMANCY</span>
+                <span class="cc-hint">Click to open</span>
+              </span>
+            </button>
           </div>
         </div>
         <div class="book-status">
-          <span class="page-label" id="pageLabel" aria-live="polite">Cover</span>
+          <span class="page-label" id="pageLabel" aria-live="polite">CARTOMANCY CODEX</span>
           <button class="turn icon-btn" id="fullscreenBtn" type="button" aria-label="Enter fullscreen" aria-pressed="false" title="Fullscreen">
             <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
           </button>
@@ -95,11 +102,11 @@
 <script src="data/synergies.js"></script>
 <script src="js/sigils.js"></script>
 <script src="js/synergy.js"></script>
-<script src="js/render.js?v=14"></script>
+<script src="js/render.js?v=15"></script>
 <script src="js/overlay.js?v=14"></script>
-<script src="js/book.js?v=5"></script>
+<script src="js/book.js?v=6"></script>
 <script src="js/fullscreen.js?v=3"></script>
-<script src="js/router.js?v=4"></script>
+<script src="js/router.js?v=5"></script>
 <script src="js/search.js?v=3"></script>
 <script src="js/app.js?v=4"></script>
 </body>

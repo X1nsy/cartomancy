@@ -20,7 +20,7 @@ You can also double-click `index.html`. The site uses classic scripts, relative 
 
 | Part | Contents |
 | --- | --- |
-| Cover | Card-letter wordmark, contents, a fan of plates |
+| Cover | Closed leather cover at `#/`; click it for the contents spread at `#/cover` |
 | II · The Jokers | 150 cards, 20 per page, rarity, cost, effect, synergy |
 | ✦ · The Builds | 12 archetypes: core, enablers, payoff, pivot, boss counters |
 | III · The Tarots | 22 cards |
@@ -43,7 +43,9 @@ The **CRT** control in the top bar toggles the scanline and vignette layer and s
 - **Click**, **Enter**, or **Space** on a plate to open one anchored panel with the full entry. Click the same plate again, press **Esc**, or click outside to close it; focus returns to the plate.
 - **CRT** in the top bar toggles the scanline layer and sets its strength. **0** removes the layer; the value persists across reloads.
 - **Binder tabs** across the top of the book jump between Jokers, Builds, Tarots, Planets, Spectrals, Reference, and the Glossary. Each chapter has its own colour; the active tab lifts above the binding.
-- **Back / Next** buttons flank the book; **ArrowLeft / ArrowRight** do the same, and a folded corner at either bottom corner also turns. Page keys are ignored while typing in search or choosing a filter.
+- **Back / Next** buttons flank the book; **ArrowLeft / ArrowRight** do the same. Page keys are ignored while typing in search or choosing a filter.
+- **The book opens:** on `#/` the cover is closed. Click it, or focus it and press **Enter**, to swing it open to the contents at `#/cover`. **Back** from the contents closes the book again; **Prev** is disabled on the closed cover. Deep links and tabs open straight to their chapter.
+- **Topbar:** filter dock on the left, CRT and Search on the right; there is no brand link.
 - **Fullscreen** (the icon in the screen's bottom-right corner) expands the book to the browser viewport; Esc or the same button returns. Card panels, CRT, and search still work while fullscreen.
 - **`/`** opens search; **Enter** opens the first result; **Esc** closes. Search covers plates, terms, and builds.
 - Every view has a hash URL: `#/jokers/baron`, `#/jokers/p3`, `#/builds`, `#/builds/baron-mime`, `#/reference`, `#/glossary/ante`, and filtered walls like `#/jokers?rarity=rare&synergy=1`. Refresh and back/forward work like turning back.

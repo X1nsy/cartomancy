@@ -107,14 +107,6 @@
   border-radius:2px;pointer-events:none;
 }
 
-.corner{
-  position:absolute;right:8px;bottom:8px;width:34px;height:34px;z-index:20;
-  border-radius:0 0 6px 0;
-  background:linear-gradient(135deg,transparent 48%,rgba(0,0,0,.18) 49%,#1c222c 50%);
-  box-shadow:-2px -2px 6px rgba(0,0,0,.35);
-}
-.corner:hover{background:linear-gradient(135deg,transparent 44%,rgba(217,180,90,.22) 45%,#2a303c 50%)}
-
 /* ---------- tabs ---------- */
 .edge-tabs{
   position:absolute;right:-9px;top:42px;z-index:40;
@@ -326,7 +318,7 @@
   .pg::after{display:none}
   .pg-left{border-radius:6px 6px 0 0;box-shadow:none}
   .pg-right{border-radius:0 0 6px 6px;box-shadow:none;border-top:1px solid rgba(217,180,90,.18)}
-  .spine,.leaf,.corner{display:none!important}
+  .spine,.leaf{display:none!important}
   .pg-inner{height:auto;min-height:0;padding:24px 20px 28px}
   .folio{display:none}
   .edge-tabs{
@@ -476,12 +468,6 @@ button.contents-row:hover,button.contents-row:focus-visible{background:rgba(217,
   inset:10px;border:2px solid #000;border-radius:0;
   box-shadow:inset 0 0 0 2px rgba(217,180,90,.30);
 }
-.corner{
-  width:36px;height:36px;border-radius:0;
-  background:linear-gradient(135deg,transparent 45%,#000 46%,#000 50%,#2a303c 51%,#2a303c 75%,#000 76%);
-  box-shadow:2px 2px 0 #000;
-}
-.corner:hover{background:linear-gradient(135deg,transparent 40%,#000 41%,#000 45%,#d9b45a 46%,#d9b45a 70%,#000 71%)}
 
 /* fore-edge tabs */
 .edge-tabs{gap:4px}
@@ -758,11 +744,6 @@ body{overflow-x:hidden}
 .leaf.left .back{
   border-radius:0;box-shadow:inset 8px 0 0 #000,inset 16px 0 0 rgba(0,0,0,.35),6px 0 0 #000;
 }
-.corner.corner-prev{
-  left:8px;right:auto;transform:scaleX(-1);
-  background:linear-gradient(135deg,transparent 45%,#000 46%,#000 50%,#2a303c 51%,#2a303c 75%,#000 76%);
-}
-.corner.corner-prev:hover{background:linear-gradient(135deg,transparent 40%,#000 41%,#000 45%,#d9b45a 46%,#d9b45a 70%,#000 71%)}
 
 /* keep the side reader inside fullscreen too */
 body.is-fullscreen .desk,
@@ -962,4 +943,109 @@ html[data-crt="off"] .crt-layer{opacity:0}
 }
 @media (prefers-reduced-motion: reduce){
   .crt-layer{transition:none!important}
+}
+
+/* ===== topbar without the brand link ===== */
+.topbar-tools{margin-left:auto}
+.filter-dock{justify-content:flex-start}
+.book-shell{justify-content:flex-start}
+.book-wrap{flex:0 0 auto;padding:10px}
+
+/* ===== closed book cover ===== */
+.closed-cover{
+  position:absolute;inset:0;z-index:12;display:none;
+  flex-direction:column;align-items:center;justify-content:center;
+  width:100%;height:100%;margin:0;padding:24px 18px 24px 40px;
+  border:3px solid #000;border-radius:0;
+  background:
+    repeating-linear-gradient(45deg,rgba(0,0,0,.16) 0 2px,transparent 2px 4px),
+    linear-gradient(145deg,#3a2818 0%,#24180f 46%,#160e09 100%);
+  box-shadow:
+    inset 0 0 0 2px rgba(217,180,90,.32),
+    inset 0 0 0 7px #000,
+    inset 0 0 0 9px rgba(217,180,90,.42),
+    8px 8px 0 #000;
+  transform-origin:left center;
+  backface-visibility:hidden;
+  transition:transform .65s cubic-bezier(.3,.05,.2,1);
+  cursor:pointer;
+}
+.book.is-closed .closed-cover,
+.book.is-opening .closed-cover{display:flex}
+.book.is-closed .pg,
+.book.is-closed .spine,
+.book.is-closed .leaf{visibility:hidden}
+.closed-cover.turning{transform:rotateY(-180deg)}
+.closed-cover:focus-visible{outline:3px solid #f1d794;outline-offset:-7px}
+
+.cc-spine{
+  position:absolute;left:0;top:0;bottom:0;width:24px;
+  background:repeating-linear-gradient(90deg,#0e0906 0 4px,#3a2818 4px 8px);
+  border-right:2px solid #000;
+  box-shadow:inset -5px 0 0 rgba(0,0,0,.45);
+}
+.cc-edges{
+  position:absolute;right:0;top:10px;bottom:10px;width:12px;
+  background:repeating-linear-gradient(180deg,#efe4c8 0 2px,#b9ab8c 2px 3px);
+  border-left:2px solid #000;border-right:2px solid #000;
+}
+.cc-inner{
+  position:relative;z-index:2;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:clamp(6px,1vw,12px);
+  transition:transform .16s steps(2);
+}
+.cc-eyebrow{
+  font-family:var(--mono);font-size:10px;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dim);
+}
+.cc-tiles{display:flex;gap:5px;justify-content:center;align-items:flex-end}
+.cc-tile{
+  display:grid;place-items:center;
+  width:clamp(30px,3.2vw,42px);height:clamp(44px,4.6vw,60px);
+  background:#f7efd8;color:#14161c;border:3px solid #000;border-radius:0;
+  box-shadow:3px 3px 0 #000;
+  font-family:var(--pixel);font-size:clamp(14px,1.6vw,20px);line-height:1;
+}
+.cc-tile:nth-child(1){transform:translateY(3px) rotate(-4deg)}
+.cc-tile:nth-child(2){transform:translateY(-1px) rotate(-1.5deg)}
+.cc-tile:nth-child(3){transform:translateY(2px) rotate(2deg)}
+.cc-tile:nth-child(4){transform:translateY(-2px) rotate(-1deg)}
+.cc-tile:nth-child(5){transform:translateY(3px) rotate(4deg)}
+.cc-title{
+  font-family:var(--pixel);font-weight:700;line-height:1;
+  font-size:clamp(26px,3.4vw,46px);letter-spacing:.08em;
+  color:var(--gold);text-shadow:2px 2px 0 #000,0 0 18px rgba(217,180,90,.24);
+  text-align:center;
+}
+.cc-hint{
+  font-family:var(--mono);font-size:10px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--bone-dim);
+}
+@media (hover:hover) and (pointer:fine){
+  .closed-cover:hover .cc-inner{transform:translateY(-2px)}
+}
+@media (max-width:760px){
+  .book.is-closed{aspect-ratio:1.55/1;min-height:240px}
+  .book.is-closed .pg{display:none}
+  .closed-cover{position:relative;inset:auto;width:100%;height:100%;min-height:240px;padding:18px 12px 18px 32px}
+  .cc-title{font-size:clamp(20px,7vw,32px);letter-spacing:.05em}
+  .cc-tiles{gap:3px}
+  .cc-tile{width:28px;height:40px;font-size:13px;border-width:2px;box-shadow:2px 2px 0 #000}
+  .cc-eyebrow{font-size:9px}
+  .cc-hint{font-size:9px}
+}
+@media (prefers-reduced-motion: reduce){
+  .closed-cover,.cc-inner{transition:none!important}
+}
+
+/* short desktop windows: keep the whole contents spread on one page */
+@media (min-width:761px) and (max-height:820px){
+  .title-cards{height:56px;margin:8px 0 6px}
+  .title-card{width:36px;height:50px;font-size:17px}
+  .cover-title{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
+  .cover-left .lede{font-size:13px;line-height:1.45;margin-bottom:6px}
+  .contents-row{padding:4px 6px}
+  .contents-row .num{font-size:11px}
+  .contents-row .ct{font-size:10.5px;line-height:1.3}
+  .contents-row .cd{font-size:9.5px;line-height:1.25}
 }

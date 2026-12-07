@@ -262,6 +262,10 @@
       + '<span class="cd">' + esc(p.short) + "</span></button>";
   }
 
+  function closedBook() {
+    return { left: "", right: "", tint: "58,120,92", label: "CARTOMANCY CODEX" };
+  }
+
   function cover() {
     var picks = ["baron", "the-fool", "jupiter", "blueprint"].map(byId).filter(Boolean).map(function (x) { return x.entry; });
     var main = ["jokers", "tarots", "planets", "spectrals"].map(function (id) { return partMap[id]; }).filter(Boolean);
@@ -488,7 +492,7 @@
   }
 
   function spread(state) {
-    if (!state) return cover();
+    if (!state || state.view === "closed") return closedBook();
     if (state.view === "cover") return cover();
     if (state.view === "reference") return referenceIndex();
     if (state.view === "builds") return buildIndex(state.page || 0);
