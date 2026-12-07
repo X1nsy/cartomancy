@@ -163,6 +163,9 @@
 
   function flipTo(state) {
     if (!state) return;
+    if (state.view !== "entry" && Codex.Overlay && Codex.Overlay.isOpen && Codex.Overlay.isOpen()) {
+      Codex.Overlay.close({ restore: false });
+    }
     if (busy) { pending = state; target = state; return; }
     if (samePage(current, state) || JSON.stringify(current) === JSON.stringify(state) || isMobile() || reduced() || current.view === state.view && state.view === "cover") {
       paint(state);

@@ -738,3 +738,115 @@
 /* build pages use the page gutters for larger plates */
 .pg-inner.build-page{padding-left:20px;padding-right:20px}
 @media (max-width:760px){.pg-inner.build-page{padding:24px 20px 28px}}
+
+/* ============================================================
+   CLICK PANEL — one surface, no modal, no hover copy
+   ============================================================ */
+.card-panel{
+  position:fixed;z-index:var(--z-panel);
+  width:min(420px,calc(100vw - 16px));max-height:70vh;
+  display:flex;flex-direction:column;overflow:hidden;
+  border:3px solid #000;background:#0f131b;color:var(--bone);
+  box-shadow:8px 8px 0 #000,inset 0 0 0 2px #d9b45a;
+}
+.card-panel[hidden]{display:none}
+.panel-close{
+  position:absolute;top:7px;right:7px;z-index:4;width:28px;height:28px;
+  border:2px solid #000;background:#6d1b14;color:#fff;
+  box-shadow:2px 2px 0 #000;font-size:17px;line-height:1;
+}
+.panel-close:hover,.panel-close:focus-visible{background:#d04437;border-color:var(--gold)}
+.panel-scroll{
+  min-height:0;overflow:auto;overscroll-behavior:contain;
+  padding:14px 14px 16px;
+}
+.panel-scroll::-webkit-scrollbar{width:6px}
+.panel-scroll::-webkit-scrollbar-thumb{background:rgba(217,180,90,.3)}
+.panel-head{
+  display:flex;align-items:flex-start;gap:13px;
+  padding:0 25px 10px 0;margin:0 0 10px;
+  border-bottom:2px solid #000;
+}
+.panel-art{flex:0 0 94px;min-width:0}
+.panel-art > img{
+  display:block;width:100%;height:auto;border:2px solid #000;
+  box-shadow:3px 3px 0 #000;image-rendering:pixelated;
+}
+.panel-art .wc-tile{max-width:94px;padding:5px 3px}
+.panel-id{flex:1 1 auto;min-width:0;padding-top:2px}
+.panel-headline{margin:0 0 4px}
+.panel-title{
+  margin:0 0 5px;font-family:var(--pixel);font-size:18px;line-height:1.08;
+  text-transform:uppercase;color:var(--bone);text-shadow:1px 1px 0 #000;
+}
+.panel-meta{
+  margin:0;font-family:var(--mono);font-size:9px;font-weight:700;
+  letter-spacing:.05em;text-transform:uppercase;color:var(--gold-dim);
+}
+.panel-cost{color:var(--gold)}
+.panel-copy .entry-effect{margin:0 0 10px;font-size:14.5px;line-height:1.55}
+.panel-copy .statline{margin-bottom:9px}
+.panel-copy .entry-section{margin-bottom:10px}
+.panel-copy .entry-label{font-size:7.5px}
+.panel-copy .entry-verdict{font-size:14px;line-height:1.55}
+.panel-copy .entry-flavor{margin:10px 0 0;font-size:13px;line-height:1.5}
+.panel-copy .tag{font-size:7.5px}
+.panel-copy .combo{font-size:7.5px}
+.panel-copy .pill{font-size:7px}
+.panel-copy .syn-label{font-size:7px;flex-basis:42px}
+.panel-copy .syn-chip{font-size:7.5px}
+.panel-copy .build-copy{font-size:12.5px;line-height:1.45}
+.panel-copy .boss-note{font-size:11.5px}
+
+/* hover is movement, not information */
+.wall-card:hover,.wall-card:focus-visible{transform:none}
+.wall-card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){
+  .wall-card:hover{transform:translate(3px,-3px)}
+  .wall-card:hover img{box-shadow:5px 5px 0 #000}
+  .bt-mini:hover,.build-plate:hover,.build-chip:hover,.boss-chip:hover{transform:translate(2px,-2px)}
+}
+@media (prefers-reduced-motion: reduce){
+  .wall-card:hover,.wall-card:focus-visible,.bt-mini:hover,.build-plate:hover{transform:none!important}
+}
+
+@media (max-width:760px){
+  .card-panel{
+    left:8px!important;right:8px;top:auto!important;
+    bottom:calc(8px + env(safe-area-inset-bottom,0px));
+    width:auto;max-height:75vh;box-shadow:5px 5px 0 #000;
+  }
+  .panel-scroll{padding:12px 12px 14px}
+  .panel-head{gap:10px}
+  .panel-art{flex-basis:78px}
+  .panel-title{font-size:16px}
+  .panel-copy .entry-effect{font-size:14px;line-height:1.5}
+  .panel-copy .entry-verdict{font-size:13.5px}
+  .panel-copy .entry-flavor{font-size:12.5px}
+  .panel-close{top:5px;right:5px}
+}
+
+/* final cascade: cards.css loads after book.css */
+.wall{gap:6px}
+@media (min-width:761px){.wall-top.wall-top-grid{height:88px;min-height:88px}}
+.pg-inner.build-page{padding:var(--page-inset) var(--page-inset) 18px}
+.wall-meta,.wall-range,.grid-count{font-size:10px}
+.wc-name{font-size:8px}
+.bt-kicker,.bt-foot{font-size:9px}
+.ref-meta{font-size:10px}
+.filter-select{
+  padding-right:23px;
+  background-color:#171b23;
+  background-image:
+    linear-gradient(45deg,transparent 50%,#d9b45a 50%),
+    linear-gradient(135deg,#d9b45a 50%,transparent 50%);
+  background-position:calc(100% - 13px) 50%,calc(100% - 9px) 50%;
+  background-size:4px 4px,4px 4px;background-repeat:no-repeat;
+}
+@media (max-width:760px){
+  .pg-inner.build-page{padding:16px 16px 22px}
+  .filter-select{padding-right:21px;background-position:calc(100% - 12px) 50%,calc(100% - 8px) 50%}
+}
+
+/* 1280x720 fit: a taller wall header and tighter grid gutter keep all four rows clear of the folio */
+@media (min-width:761px){.wall{gap:5px}}

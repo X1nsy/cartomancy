@@ -87,7 +87,7 @@
   function metaLine(e) {
     var bits = [];
     var cost = costLabel(e);
-    if (cost) bits.push('<span class="tip-cost">' + esc(cost) + "</span>");
+    if (cost) bits.push('<span class="panel-cost">' + esc(cost) + "</span>");
     bits.push(esc(kindLabel(e)));
     return bits.join(" · ");
   }
@@ -281,7 +281,7 @@
     }).join("");
     var right = '<div class="cover-right">'
       + '<p class="eyebrow">The whole deck</p>'
-      + '<p class="lede">351 plates. 150 Jokers. 37 terms. Hover a card to read it; click to pin it; click again to open the full page.</p>'
+      + '<p class="lede">351 plates. 150 Jokers. 37 terms. Hover to lift a card; click for the full card without leaving the spread.</p>'
       + '<div class="cover-fan">' + fan + "</div>"
       + '<button class="plate-link" type="button" data-part="jokers">Open the Jokers</button>'
       + '<p class="lede small">Original card art from the Balatro Wiki. A fan project, not affiliated with LocalThunk.</p>'
@@ -565,49 +565,7 @@
     return out;
   }
 
-  function synergyTip(partId, id) {
-    if (!Syn) return "";
-    var key = partId + "/" + id;
-    var pairs = Syn.pairsFor(key);
-    var rows = pairs.core.concat(pairs.enabler).concat(pairs.payoff).slice(0, 2);
-    var builds = Syn.buildsFor(key).slice(0, 1);
-    if (!rows.length && !builds.length) return "";
-    var html = "";
-    if (rows.length) {
-      html += '<span class="tip-syn-label">Pairs</span>' + rows.map(function (r) {
-        return '<span class="syn-mini">' + esc(r.entry.name) + "</span>";
-      }).join("");
-    }
-    if (builds.length) {
-      html += '<span class="tip-syn-label">Build</span><span class="syn-mini build">' + esc(builds[0].name) + "</span>";
-    }
-    return '<div class="tip-syn">' + html + "</div>";
-  }
-
-  function tipHTML(partId, id) {
-    var item = entry(partId, id);
-    if (!item) return "";
-    var e = item.entry;
-    var r = e.rarity || e.kind || "modifier";
-    var syn = synergyTip(partId, id);
-    return '<div class="tip-frame">'
-      + '<span class="tip-stripe r-' + esc(r) + '" aria-hidden="true"></span>'
-      + '<div class="tip-bar"><span class="tip-name">' + esc(e.name) + "</span>" + pill(e) + "</div>"
-      + '<div class="tip-body">'
-      + '<div class="tip-meta">' + metaLine(e) + "</div>"
-      + '<p class="tip-effect">' + kw(e.effect) + "</p>"
-      + statline(e)
-      + (e.tags && e.tags.length ? '<div class="tip-tags">' + e.tags.slice(0, 4).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>" : "")
-      + (syn || (e.combos && e.combos.length ? '<div class="tip-combos">' + e.combos.slice(0, 3).map(function (cid) {
-        var f = byId(cid);
-        return f ? '<button class="combo" type="button" data-part="' + f.part.id + '" data-entry="' + f.entry.id + '">' + esc(f.entry.name) + "</button>" : "";
-      }).join("") + "</div>" : ""))
-      + '<button class="tip-open" type="button" data-open>Open the full page</button>'
-      + '<p class="tip-hint">Click to pin · click again to open</p>'
-      + "</div></div>";
-  }
-
-  function detailHTML(partId, id) {
+  function panelHTML(partId, id) {
     var item = entry(partId, id);
     if (!item) return "";
     var e = item.entry;
@@ -617,17 +575,18 @@
     } else {
       artHTML = '<span class="wc-tile"><img class="wc-ico" src="' + Codex.sigil(e.name) + '" alt=""></span>';
     }
-    return '<div class="entry-grid"><div class="entry-art">' + artHTML + "</div><div class=\"entry-body\">"
-      + '<div class="entry-head">' + pill(e) + '<h2 class="entry-title" id="entryTitle">' + esc(e.name) + "</h2></div>"
-      + '<p class="entry-meta">' + metaLine(e) + "</p>"
+    return '<div class="panel-head"><div class="panel-art">' + artHTML + "</div>"
+      + '<div class="panel-id"><div class="panel-headline">' + pill(e) + "</div>"
+      + '<h2 class="panel-title" id="panelTitle">' + esc(e.name) + "</h2>"
+      + '<p class="panel-meta">' + metaLine(e) + "</p></div></div>"
+      + '<div class="panel-copy">'
       + '<p class="entry-effect">' + kw(e.effect) + "</p>"
       + statline(e)
       + tags(e)
       + synergySection(item)
       + (e.verdict ? '<div class="entry-section"><h3 class="entry-label">The read</h3><p class="entry-verdict">' + esc(e.verdict) + "</p></div>" : "")
       + (e.flavor ? '<p class="entry-flavor">' + esc(e.flavor) + "</p>" : "")
-      + '<button class="back-link" type="button" data-part="' + item.part.id + '">← Back to ' + esc(item.part.title) + "</button>"
-      + "</div></div>";
+      + "</div>";
   }
 
   R.parts = C.parts || [];
@@ -638,8 +597,7 @@
   R.byId = byId;
   R.entry = entry;
   R.spread = spread;
-  R.tip = tipHTML;
-  R.detail = detailHTML;
+  R.panel = panelHTML;
   R.pageSize = perPage;
   R.perSpread = perSpread;
   R.pages = pageCount;

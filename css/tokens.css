@@ -39,6 +39,11 @@
   --hard-lg:8px 8px 0 #000;
   --scanline:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 4px);
   --tint:58,120,92;
+  --page-inset:10px;
+  --crt-strength:.4;
+  --z-crt:90;
+  --z-panel:110;
+  --z-search:130;
 }
 
 *{box-sizing:border-box}

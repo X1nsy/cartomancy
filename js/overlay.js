@@ -4,251 +4,196 @@
   var R = Codex.Render;
   var O = {};
 
-  var tip, modal, entryBody, closeBtn;
-  var pinnedKey = null;
-  var hoverKey = null;
-  var modalKey = null;
+  var panel, panelBody, closeBtn;
+  var panelKey = null;
+  var activeTrigger = null;
   var lastFocus = null;
-  var hideTimer = 0;
-  var suppressHover = false;
-  var mouseX = 0, mouseY = 0, suppressX = 0, suppressY = 0;
-  var HOVER_SEL = ".wall-card[data-entry],.bt-mini[data-entry],.build-plate[data-entry],.build-chip[data-entry],.boss-chip[data-entry]";
+  var CARD_SEL = ".wall-card[data-entry],.bt-mini[data-entry],.build-plate[data-entry],.build-chip[data-entry],.boss-chip[data-entry],.combo[data-entry],.ref-row[data-entry]";
+  var NAV_SEL = "[data-build],[data-builds],[data-glossary],[data-term],[data-view]";
 
-  function keyOf(el) { return el ? el.getAttribute("data-part") + "/" + el.getAttribute("data-entry") : null; }
-  function hoverFor(node) { return node && node.closest ? node.closest(HOVER_SEL) : null; }
+  function isMobile() { return window.matchMedia("(max-width: 760px)").matches; }
+  function keyOf(el) {
+    return el ? el.getAttribute("data-part") + "/" + el.getAttribute("data-entry") : null;
+  }
   function cardFor(partId, id) {
     var sel = '.wall-card[data-part="' + partId + '"][data-entry="' + id + '"]';
     return document.querySelector("#leftPage " + sel) || document.querySelector("#rightPage " + sel);
   }
-  function tipFor(partId, id) {
-    if (!R || !R.tip) return;
-    var html = R.tip(partId, id);
-    if (!html) return;
-    tip.innerHTML = html;
-    tip.hidden = false;
-  }
   function topbarBottom() {
+    var top = 8;
     var tb = document.querySelector(".topbar");
-    return (tb ? tb.getBoundingClientRect().bottom : 0) + 8;
-  }
-  function place(el) {
-    if (!el || tip.hidden) return;
-    var r = el.getBoundingClientRect();
-    var w = tip.offsetWidth, h = tip.offsetHeight;
-    var vw = window.innerWidth, vh = window.innerHeight;
-    var minTop = topbarBottom();
-    var maxTop = vh - h - 8;
-    var above = r.top - h - 10;
-    var below = r.bottom + 10;
-    var left = r.left + r.width / 2 - w / 2;
-    var top;
-    if (above >= minTop) {
-      top = above;
-    } else if (below <= maxTop) {
-      top = below;
-    } else {
-      /* no room above or below: sit beside the card, clamped vertically */
-      top = Math.max(minTop, Math.min(r.top, maxTop));
-      var rightSide = r.right + 10;
-      var leftSide = r.left - w - 10;
-      if (rightSide + w <= vw - 8) left = rightSide;
-      else if (leftSide >= 8) left = leftSide;
+    if (tb && getComputedStyle(tb).display !== "none") top = tb.getBoundingClientRect().bottom + 8;
+    var tabs = document.querySelector(".chapter-tabs");
+    if (tabs) {
+      var r = tabs.getBoundingClientRect();
+      if (r.height) top = Math.max(top, r.bottom + 8);
     }
-    left = Math.max(8, Math.min(left, vw - w - 8));
-    top = Math.max(minTop, Math.min(top, maxTop));
-    tip.style.left = left + "px";
-    tip.style.top = top + "px";
+    return top;
   }
-  function showFor(el) {
-    var partId = el.getAttribute("data-part"), id = el.getAttribute("data-entry");
-    hoverKey = partId + "/" + id;
-    tipFor(partId, id);
-    place(el);
-  }
-  function hideTip() {
-    tip.hidden = true;
-    hoverKey = null;
-  }
-  function clearPinned() {
-    pinnedKey = null;
-    document.querySelectorAll(".wall-card.is-pinned").forEach(function (el) { el.classList.remove("is-pinned"); });
-  }
-  function showPinned() {
-    if (!pinnedKey) return;
-    if (modal && !modal.hidden) return;
-    var parts = pinnedKey.split("/");
-    var el = cardFor(parts[0], parts[1]);
-    if (!el) { tip.hidden = true; return; }
-    el.classList.add("is-pinned");
-    if (!hoverKey) { tipFor(parts[0], parts[1]); place(el); }
+  function mark(el, on) {
+    if (!el) return;
+    if (on) {
+      el.setAttribute("aria-expanded", "true");
+      el.setAttribute("aria-controls", "cardPanel");
+      el.setAttribute("aria-haspopup", "dialog");
+    } else {
+      el.removeAttribute("aria-expanded");
+      el.removeAttribute("aria-controls");
+      el.removeAttribute("aria-haspopup");
+    }
   }
 
-  function openModal(partId, id, origin) {
-    if (!R || !R.detail) return;
-    lastFocus = origin || document.activeElement;
-    entryBody.innerHTML = R.detail(partId, id);
-    modal.hidden = false;
-    modalKey = partId + "/" + id;
-    document.body.style.overflow = "hidden";
-    if (closeBtn) closeBtn.focus();
-    hideTip();
-  }
-  function closeModal() {
-    if (!modal || modal.hidden) return;
-    var restore = lastFocus;
-    modal.hidden = true;
-    modalKey = null;
-    document.body.style.overflow = "";
-    lastFocus = null;
-    if (restore && restore.focus && restore.isConnected) {
-      restore.focus();
-      setTimeout(function () {
-        if (document.activeElement === document.body && restore.isConnected) restore.focus();
-      }, 0);
+  function place() {
+    if (!panel || panel.hidden) return;
+    if (isMobile()) {
+      panel.style.left = "";
+      panel.style.top = "";
+      return;
     }
-    if (pinnedKey) { showPinned(); }
+    var anchor = activeTrigger && activeTrigger.isConnected ? activeTrigger : null;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var w = panel.offsetWidth, h = panel.offsetHeight;
+    var minTop = topbarBottom();
+    if (!anchor) {
+      panel.style.left = Math.max(8, vw - w - 16) + "px";
+      panel.style.top = Math.max(minTop, Math.min((vh - h) / 2, vh - h - 8)) + "px";
+      return;
+    }
+    var r = anchor.getBoundingClientRect();
+    var gap = 12;
+    var left = r.right + gap;
+    if (left + w > vw - 8) left = r.left - gap - w;
+    if (left < 8) left = Math.max(8, Math.min(r.left, vw - w - 8));
+    var top = r.top + r.height / 2 - h / 2;
+    top = Math.max(minTop, Math.min(top, vh - h - 8));
+    panel.style.left = left + "px";
+    panel.style.top = top + "px";
   }
-  function isOpen() { return modal && !modal.hidden; }
+
+  function open(partId, id, origin) {
+    if (!R || !R.panel || !panel) return;
+    var key = partId + "/" + id;
+    var wasOpen = !panel.hidden;
+    if (wasOpen && panelKey === key) {
+      place();
+      return;
+    }
+    var fromPanel = wasOpen && origin && panel.contains(origin);
+    if (wasOpen) mark(activeTrigger, false);
+    panelKey = key;
+    panelBody.innerHTML = R.panel(partId, id);
+    panel.hidden = false;
+    panel.setAttribute("aria-hidden", "false");
+    if (!fromPanel) {
+      lastFocus = origin && origin.isConnected ? origin : document.activeElement;
+      activeTrigger = origin && origin.isConnected ? origin : cardFor(partId, id);
+    } else if (!activeTrigger) {
+      activeTrigger = cardFor(partId, id);
+    }
+    mark(activeTrigger, true);
+    place();
+    if (!fromPanel && closeBtn) closeBtn.focus({ preventScroll: true });
+  }
+
+  function close(opts) {
+    if (!panel || panel.hidden) return;
+    var restore = lastFocus && lastFocus.isConnected ? lastFocus : null;
+    if (!restore && panelKey) {
+      var bits = panelKey.split("/");
+      restore = cardFor(bits[0], bits[1]);
+    }
+    if (activeTrigger) mark(activeTrigger, false);
+    panel.hidden = true;
+    panel.setAttribute("aria-hidden", "true");
+    panelKey = null;
+    activeTrigger = null;
+    lastFocus = null;
+    if ((!opts || opts.restore !== false) && restore && restore.focus) {
+      restore.focus({ preventScroll: true });
+    }
+  }
+
+  function isOpen() { return !!panel && !panel.hidden; }
 
   function sync(state) {
     if (!state) return;
-    if (isOpen()) closeModal();
     if (state.view === "entry") {
-      pinnedKey = state.partId + "/" + state.id;
-      hoverKey = null;
-      suppressHover = true;
-      suppressX = mouseX;
-      suppressY = mouseY;
-      showPinned();
+      var key = state.partId + "/" + state.id;
       var el = cardFor(state.partId, state.id);
+      if (isOpen() && panelKey === key) {
+        activeTrigger = el || activeTrigger;
+        place();
+      } else {
+        open(state.partId, state.id, el);
+      }
       if (el && el.scrollIntoView) {
         try { el.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) { el.scrollIntoView(false); }
       }
-      if (el) place(el);
+      place();
     } else {
-      clearPinned();
-      hideTip();
+      close({ restore: false });
     }
   }
 
   function init() {
-    tip = document.getElementById("cardTip");
-    modal = document.getElementById("entryModal");
-    entryBody = document.getElementById("entryBody");
-    closeBtn = document.getElementById("entryClose");
-
-    document.addEventListener("mousemove", function (e) {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      if (!suppressHover) return;
-      if (Math.abs(mouseX - suppressX) < 6 && Math.abs(mouseY - suppressY) < 6) return;
-      suppressHover = false;
-      if (isOpen()) return;
-      var card = hoverFor(e.target);
-      if (card) { clearTimeout(hideTimer); showFor(card); }
-    }, true);
-    document.addEventListener("mouseover", function (e) {
-      if (isOpen() || suppressHover) return;
-      var card = hoverFor(e.target);
-      if (card) { clearTimeout(hideTimer); showFor(card); }
-    });
-    document.addEventListener("mouseout", function (e) {
-      var card = hoverFor(e.target);
-      if (!card) return;
-      if (card.contains(e.relatedTarget)) return;
-      hideTimer = setTimeout(function () {
-        if (pinnedKey) showPinned(); else hideTip();
-      }, 80);
-    });
-    document.addEventListener("focusin", function (e) {
-      suppressHover = false;
-      if (isOpen()) return;
-      var card = hoverFor(e.target);
-      if (card) showFor(card);
-    });
-    document.addEventListener("focusout", function (e) {
-      var card = hoverFor(e.target);
-      if (card && pinnedKey) showPinned(); else if (card) hideTip();
-    });
+    panel = document.getElementById("cardPanel");
+    panelBody = document.getElementById("panelBody");
+    closeBtn = document.getElementById("panelClose");
+    if (!panel) return;
 
     document.addEventListener("click", function (e) {
-      var close = e.target.closest ? e.target.closest("#entryClose") : null;
-      if (close) { e.preventDefault(); closeModal(); return; }
-      if (e.target === modal) { closeModal(); return; }
+      var t = e.target;
+      if (!t || !t.closest) return;
 
-      var open = e.target.closest ? e.target.closest("[data-open]") : null;
-      if (open) {
+      if (t.closest("#panelClose")) {
         e.preventDefault();
-        var target = modalKey || pinnedKey || hoverKey;
-        if (target) openModal.apply(null, target.split("/"));
+        close();
         return;
       }
 
-      var buildCard = e.target.closest ? e.target.closest(".bt-mini[data-entry],.build-plate[data-entry],.build-chip[data-entry],.boss-chip[data-entry]") : null;
-      if (buildCard) {
+      var card = t.closest(CARD_SEL);
+      if (card && panel.contains(card)) {
         e.preventDefault();
-        openModal(buildCard.getAttribute("data-part"), buildCard.getAttribute("data-entry"), buildCard);
+        var cp = card.getAttribute("data-part"), ce = card.getAttribute("data-entry");
+        if (panelKey === cp + "/" + ce) close();
+        else open(cp, ce, card);
+        return;
+      }
+      if (panel.contains(t)) {
+        if (t.closest(NAV_SEL)) close({ restore: false });
         return;
       }
 
-      var combo = e.target.closest ? e.target.closest(".combo[data-entry]") : null;
-      if (combo) {
-        e.preventDefault();
-        var cp = combo.getAttribute("data-part"), ce = combo.getAttribute("data-entry");
-        closeModal();
-        if (Codex.Router) Codex.Router.go({ view: "entry", partId: cp, id: ce });
-        return;
-      }
-
-      var build = e.target.closest ? e.target.closest("[data-build]") : null;
-      if (build) {
-        e.preventDefault();
-        closeModal();
-        if (Codex.Router) Codex.Router.go({ view: "build", id: build.getAttribute("data-build") });
-        return;
-      }
-
-      var ref = e.target.closest ? e.target.closest(".ref-row[data-entry]") : null;
-      if (ref) {
-        e.preventDefault();
-        openModal(ref.getAttribute("data-part"), ref.getAttribute("data-entry"), ref);
-        return;
-      }
-
-      var card = e.target.closest ? e.target.closest(".wall-card") : null;
       if (card) {
         e.preventDefault();
         var partId = card.getAttribute("data-part"), id = card.getAttribute("data-entry");
-        var key = partId + "/" + id;
-        if (pinnedKey === key) { openModal(partId, id); return; }
-        if (Codex.Router) Codex.Router.go({ view: "entry", partId: partId, id: id });
+        if (panelKey === partId + "/" + id) close();
+        else open(partId, id, card);
         return;
       }
+
+      if (isOpen()) close({ restore: false });
     });
 
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        if (isOpen()) { e.preventDefault(); e.stopImmediatePropagation(); closeModal(); }
-        else if (pinnedKey) {
-          var partId = pinnedKey.split("/")[0];
-          var cur = Codex.Book && Codex.Book.current ? Codex.Book.current() : null;
-          var pg = cur && cur.partId === partId && typeof cur.page === "number" ? cur.page : 0;
-          clearPinned(); hideTip();
-          if (Codex.Router) Codex.Router.go({ view: "part", partId: partId, page: pg });
-        }
-      }
-    });
+      if (e.key !== "Escape" || !isOpen()) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      close();
+    }, true);
 
-    window.addEventListener("resize", function () { if (pinnedKey) showPinned(); });
-    window.addEventListener("scroll", function () { if (pinnedKey) showPinned(); }, true);
+    window.addEventListener("resize", place);
+    window.addEventListener("scroll", place, true);
   }
 
   O.init = init;
   O.sync = sync;
-  O.open = openModal;
-  O.close = closeModal;
+  O.open = open;
+  O.close = close;
+  O.toggle = function (partId, id, origin) {
+    if (isOpen() && panelKey === partId + "/" + id) close();
+    else open(partId, id, origin);
+  };
   O.isOpen = isOpen;
-  O.pin = function (partId, id) { pinnedKey = partId + "/" + id; showPinned(); };
-  O.clear = function () { clearPinned(); hideTip(); };
   Codex.Overlay = O;
 })();

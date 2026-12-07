@@ -64,6 +64,7 @@
 
   function open() {
     if (!modal) return;
+    if (Codex.Overlay && Codex.Overlay.close) Codex.Overlay.close({ restore: false });
     modal.hidden = false;
     document.body.style.overflow = "hidden";
     input.value = "";

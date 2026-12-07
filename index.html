@@ -7,16 +7,32 @@
 <meta name="description" content="Cartomancy: a field guide to every Joker, Tarot, Planet, Spectral, voucher, deck, boss and term in Balatro.">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 21'%3E%3Crect width='16' height='21' rx='2' fill='%23f7efd8'/%3E%3Cpath d='M8 4l3 4-3 5-3-5z' fill='%23c0453a'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/tokens.css?v=8">
-<link rel="stylesheet" href="css/book.css?v=13">
-<link rel="stylesheet" href="css/cards.css?v=15">
+<link rel="stylesheet" href="css/tokens.css?v=9">
+<link rel="stylesheet" href="css/book.css?v=16">
+<link rel="stylesheet" href="css/cards.css?v=17">
+<script src="js/crt.js?v=2"></script>
 </head>
 <body>
 <div class="stage">
   <header class="topbar">
     <a class="brand" href="#/">CARTOMANCY <span>CODEX</span></a>
     <div class="filter-dock" id="filterDock" aria-label="Catalogue filters" hidden></div>
-    <button class="search-btn" id="searchBtn" type="button" aria-label="Search the codex">Search <kbd>/</kbd></button>
+    <div class="topbar-tools">
+      <div class="crt-ctl" id="crtCtl">
+        <button class="crt-btn" id="crtBtn" type="button" aria-expanded="false" aria-controls="crtPanel" aria-label="CRT effect: 40 percent">
+          <span class="crt-btn-label">CRT</span><span class="crt-btn-val" id="crtBtnVal">40</span>
+        </button>
+        <div class="crt-panel" id="crtPanel" role="group" aria-label="CRT effect settings" hidden>
+          <div class="crt-row">
+            <span class="crt-title">CRT texture</span>
+            <button class="crt-toggle" id="crtToggle" type="button" aria-pressed="true">On</button>
+          </div>
+          <label class="crt-range-row" for="crtRange"><span>Strength</span><output id="crtOutput" for="crtRange">40%</output></label>
+          <input class="crt-range" id="crtRange" type="range" min="0" max="100" step="1" value="40" aria-label="CRT strength">
+        </div>
+      </div>
+      <button class="search-btn" id="searchBtn" type="button" aria-label="Search the codex">Search <kbd>/</kbd></button>
+    </div>
   </header>
 
   <main class="desk">
@@ -58,14 +74,12 @@
   </main>
 </div>
 
-<div class="card-tip" id="cardTip" role="tooltip" hidden></div>
-
-<div class="entry-modal" id="entryModal" hidden>
-  <div class="entry-card" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
-    <button class="modal-close" id="entryClose" type="button" aria-label="Close">×</button>
-    <div id="entryBody"></div>
-  </div>
+<div class="card-panel" id="cardPanel" role="dialog" aria-labelledby="panelTitle" hidden>
+  <button class="panel-close" id="panelClose" type="button" aria-label="Close card details">×</button>
+  <div class="panel-scroll" id="panelBody"></div>
 </div>
+
+<div class="crt-layer" id="crtLayer" aria-hidden="true"></div>
 
 <div class="search-modal" id="searchModal" hidden>
   <div class="search-card" role="dialog" aria-modal="true" aria-label="Search the codex">
@@ -81,12 +95,12 @@
 <script src="data/synergies.js"></script>
 <script src="js/sigils.js"></script>
 <script src="js/synergy.js"></script>
-<script src="js/render.js?v=13"></script>
-<script src="js/overlay.js?v=12"></script>
+<script src="js/render.js?v=14"></script>
+<script src="js/overlay.js?v=14"></script>
 <script src="js/book.js?v=5"></script>
 <script src="js/fullscreen.js?v=3"></script>
 <script src="js/router.js?v=4"></script>
-<script src="js/search.js?v=2"></script>
-<script src="js/app.js?v=3"></script>
+<script src="js/search.js?v=3"></script>
+<script src="js/app.js?v=4"></script>
 </body>
 </html>
