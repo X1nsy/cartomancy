@@ -295,7 +295,7 @@
 
   function buildPageCount() {
     var n = Syn ? Syn.archetypes.length : 0;
-    return Math.max(1, Math.ceil(n / 12));
+    return Math.max(1, Math.ceil(n / 4));
   }
 
   function buildSignature(b) {
@@ -329,7 +329,7 @@
   function buildIndex(index) {
     if (!Syn) return cover();
     var list = Syn.archetypes;
-    var per = 12;
+    var per = 4;
     var pageno = Math.max(0, Math.min(index || 0, buildPageCount() - 1));
     var start = pageno * per;
     var slice = list.slice(start, start + per);
@@ -338,9 +338,9 @@
       + '<p class="wall-short">Twelve lines through the deck: the engine, the fuel, and the card that ends the argument.</p></div>'
       + '<div class="wall-meta">' + (start + 1) + "–" + Math.min(start + per, list.length) + " / " + list.length + "</div></div></div>"
       + '<p class="build-intro">Open a line to see its core, its enablers, its payoff, and the blinds that break it.</p>'
-      + '<div class="build-grid">' + slice.slice(0, 6).map(buildTile).join("") + "</div>";
+      + '<div class="build-grid">' + slice.slice(0, 2).map(buildTile).join("") + "</div>";
     var right = '<div class="wall-top slim"><div class="wall-head slim"><span class="eyebrow">The Builds · continued</span><span class="wall-range">' + list.length + " lines</span></div></div>"
-      + '<div class="build-grid">' + slice.slice(6).map(buildTile).join("") + "</div>";
+      + '<div class="build-grid">' + slice.slice(2).map(buildTile).join("") + "</div>";
     return {
       left: page(left, pad(pageno * 2 + 1)), right: page(right, pad(pageno * 2 + 2)),
       tint: "145,96,55", label: "Builds · Page " + (pageno + 1) + " / " + buildPageCount() + " · " + (start + 1) + "–" + Math.min(start + per, list.length) + " / " + list.length
